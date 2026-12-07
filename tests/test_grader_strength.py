@@ -25,6 +25,12 @@ MUTANTS = [
         'completed = orders[["order_id", "store_id"]]',
     ),
     (
+        "102.12",
+        "first_completed awaits in order instead of racing",
+        r"done, pending = await asyncio\.wait\(tasks, return_when=asyncio\.FIRST_COMPLETED\)",
+        "done, pending = {tasks[0]}, set(tasks[1:]); await tasks[0]",
+    ),
+    (
         "102.03",
         "counts cancelled orders",
         r"done = orders\[orders\[\"status\"\] == \"completed\"\]",

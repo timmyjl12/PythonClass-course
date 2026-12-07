@@ -1,4 +1,7 @@
-"""Grader for 102.12 · Async programming."""
+"""Grader for 102.12 · Async programming.
+
+Timing margins are deliberately wide (>= 0.2 s): Windows timers tick every ~15.6 ms, so tiny delays can tie.
+"""
 
 import asyncio
 
@@ -60,9 +63,9 @@ def test_first_completed(ex):
 
         return await ex.first_completed(
             [
-                delayed("slow", 0.05),
-                delayed("fast", 0.005),
-                delayed("medium", 0.03),
+                delayed("slow", 0.6),
+                delayed("fast", 0.0),
+                delayed("medium", 0.3),
             ]
         )
 
@@ -77,10 +80,10 @@ def test_first_completed__empty_raises(ex):
 def test_with_timeout__returns_value(ex):
     async def _run():
         async def quick() -> str:
-            await asyncio.sleep(0.005)
+            await asyncio.sleep(0)
             return "ok"
 
-        return await ex.with_timeout(quick(), seconds=0.05, default="late")
+        return await ex.with_timeout(quick(), seconds=2.0, default="late")
 
     assert asyncio.run(_run()) == "ok"
 
@@ -88,9 +91,9 @@ def test_with_timeout__returns_value(ex):
 def test_with_timeout__returns_default(ex):
     async def _run():
         async def slow() -> str:
-            await asyncio.sleep(0.05)
+            await asyncio.sleep(5)  # cancelled long before this finishes
             return "ok"
 
-        return await ex.with_timeout(slow(), seconds=0.005, default="late")
+        return await ex.with_timeout(slow(), seconds=0.2, default="late")
 
     assert asyncio.run(_run()) == "late", "return default when the coroutine times out"
