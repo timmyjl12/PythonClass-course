@@ -1,9 +1,12 @@
 name: course-site
 
 # Builds the course website (all 62 lessons, Spark included) and publishes it to GitHub Pages.
+# The live site is served from the PUBLIC snapshot repo (timmyjl12/PythonClass-course), because Pages is not
+# available for this private repo on the current plan. Here it runs only on demand, and only in the public repo
+# does it run on every push to main.
 on:
   push:
-    branches: [overhaul/2026, StartLearning, main]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +20,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

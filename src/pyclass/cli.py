@@ -465,6 +465,13 @@ def verify(
             failures += (not s.all_passed) + (not stub_ok)
             if not s.all_passed:
                 console.print(f"[red]{lesson.id} solution output:[/red]\n{s.output[-2500:]}")
+                reasons = sorted(
+                    {t.message for t in s.tests if t.status == "skipped" and t.message}
+                )
+                if reasons:
+                    console.print(
+                        f"[yellow]{lesson.id} skip reasons:[/yellow] " + "; ".join(reasons)[:1500]
+                    )
             uncovered = s.uncovered(lesson)
             if uncovered:
                 failures += 1

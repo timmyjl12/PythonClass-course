@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 import tempfile
 from functools import cache
 from typing import Any
@@ -24,6 +25,9 @@ def why_unavailable() -> str | None:
             "WSL2 (recommended), with `course docker 103`, or on Databricks Free Edition. See 103.01."
         )
     return None
+
+
+LAST_ERROR: str | None = None  # why the last get_spark() returned None (shown in skip messages)
 
 
 @cache
@@ -48,18 +52,27 @@ def get_spark(app_name: str = "pyclass", delta: bool = False) -> Any | None:
         .config("spark.driver.memory", "2g")
         .config("spark.sql.adaptive.enabled", "true")
     )
-    try:
-        if delta:
-            from delta import configure_spark_with_delta_pip
+    global LAST_ERROR
+    if delta:
+        from delta import configure_spark_with_delta_pip
 
-            builder = builder.config(
-                "spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension"
-            ).config(
-                "spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog"
-            )
-            builder = configure_spark_with_delta_pip(builder)
-        spark = builder.getOrCreate()
-    except Exception:
+        builder = builder.config(
+            "spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension"
+        ).config(
+            "spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+        )
+        # Delta jars are fetched from Maven on first use; a flaky download deserves one retry.
+        builder = configure_spark_with_delta_pip(builder)
+    for attempt in (1, 2):
+        try:
+            spark = builder.getOrCreate()
+            break
+        except Exception as exc:
+            first = str(exc).strip().splitlines()[:1]
+            LAST_ERROR = f"{type(exc).__name__}: {first[0][:300] if first else ''}"
+            print(f"[pyclass.spark] start attempt {attempt} failed: {LAST_ERROR}", file=sys.stderr)
+    else:
         return None
+    LAST_ERROR = None
     spark.sparkContext.setLogLevel("ERROR")
     return spark

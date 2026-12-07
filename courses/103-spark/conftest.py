@@ -14,7 +14,9 @@ def spark():
         pytest.skip(reason)
     session = get_spark("pyclass-grader")
     if session is None:
-        pytest.skip("Spark failed to start on this machine")
+        from pyclass import spark as _spark
+
+        pytest.skip(f"Spark failed to start: {_spark.LAST_ERROR}")
     return session
 
 
@@ -25,5 +27,7 @@ def spark_delta():
         pytest.skip(reason)
     session = get_spark("pyclass-grader-delta", delta=True)
     if session is None:
-        pytest.skip("Spark with Delta failed to start on this machine")
+        from pyclass import spark as _spark
+
+        pytest.skip(f"Spark with Delta failed to start: {_spark.LAST_ERROR}")
     return session
