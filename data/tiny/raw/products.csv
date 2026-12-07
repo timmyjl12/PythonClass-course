@@ -1,0 +1,41 @@
+product_id,sku,product_name,category,subcategory,brand,unit_cost,list_price,launch_date,is_active
+P00001,HG-KIT-00001,Driftwood Summit Tongs,Kitchen,Utensils,Driftwood,6.48,12.99,2020-11-30,true
+P00002,HG-OUT-00002,Lighthouse Trail Smoker,Outdoor,Grills,Lighthouse,77.25,155.99,2019-11-16,true
+P00003,HG-APP-00003,Driftwood Deluxe Rain Jacket,Apparel,Outerwear,Driftwood,59.91,104.99,2021-09-16,true
+P00004,HG-HOM-00004,Keel & Co Granite Towel Set,Home,Bath,Keel & Co,31.83,49.99,2018-11-05,true
+P00005,HG-APP-00005,Lighthouse Compact Parka,Apparel,Outerwear,Lighthouse,45.55,106.99,2021-09-10,false
+P00006,HG-APP-00006,Harbor Home Atlas Tote,Apparel,Bags,Harbor Home,25,40.99,2018-12-10,true
+P00007,HG-OUT-00007,Anchor Labs Urban Gas Grill,Outdoor,Grills,Anchor Labs,108.32,208.99,2019-09-15,true
+P00008,HG-OUT-00008,Anchor Labs Atlas Sleeping Bag,Outdoor,Camping,Anchor Labs,38.74,60.99,2020-03-07,true
+P00009,HG-HOM-00009,Keel & Co Granite Vase,Home,Decor,Keel & Co,11.22,19.99,2020-11-25,true
+P00010,HG-HOM-00010,Tidewater Deluxe Throw Blanket,Home,Bedding,Tidewater,70.45,125.99,2021-04-01,true
+P00011,HG-KIT-00011,Lighthouse Breeze Peeler,Kitchen,Utensils,Lighthouse,6.38,12.99,2019-04-15,true
+P00012,HG-HOM-00012,Driftwood Deluxe Throw Blanket,Home,Bedding,Driftwood,19.07,49.99,2018-03-28,true
+P00013,HG-KIT-00013,Anchor Labs Cedar Whisk,Kitchen,Utensils,Anchor Labs,10.05,15.99,2018-01-13,false
+P00014,HG-HOM-00014,Lighthouse Maple Sheet Set,Home,Bedding,Lighthouse,30.14,48.99,2018-09-18,true
+P00015,HG-APP-00015,Anchor Labs Compact Crossbody,Apparel,Bags,Anchor Labs,15.17,27.99,2022-12-01,false
+P00016,HG-ELE-00016,Keel & Co Summit Doorbell Cam,Electronics,Smart Home,Keel & Co,57.38,103.99,2018-01-31,true
+P00017,HG-ELE-00017,Keel & Co Classic Speaker,Electronics,Audio,Keel & Co,39.2,73.99,2025-08-10,true
+P00018,HG-ELE-00018,Lighthouse Harbor Speaker,Electronics,Audio,Lighthouse,89.14,241.99,2021-09-13,false
+P00019,HG-KIT-00019,Anchor Labs Everyday Tongs,Kitchen,Utensils,Anchor Labs,5.86,12.99,2018-11-16,true
+P00020,HG-APP-00020,Lighthouse Nordic Parka,Apparel,Outerwear,Lighthouse,65.07,154.99,2018-09-02,true
+P00021,HG-ELE-00021,Northpoint Compact Charger,Electronics,Accessories,Northpoint,10.76,25.99,2022-11-27,true
+P00022,HG-APP-00022,Lighthouse Summit Crossbody,Apparel,Bags,Lighthouse,22.13,43.99,2019-09-01,true
+P00023,HG-HOM-00023,Anchor Labs Coastal Throw Blanket,Home,Bedding,Anchor Labs,16.27,25.99,2019-01-01,true
+P00024,HG-ELE-00024,Lighthouse Everyday Headphones,Electronics,Audio,Lighthouse,40.54,94.99,2021-09-23,true
+P00025,HG-ELE-00025,Keel & Co Cedar Stand,Electronics,Accessories,Keel & Co,24.36,41.99,2018-03-17,true
+P00026,HG-APP-00026,Anchor Labs Maple Hiking Boot,Apparel,Footwear,Anchor Labs,29.55,65.99,2018-11-16,true
+P00027,HG-KIT-00027,Driftwood Breeze Blender,Kitchen,Small Appliances,Driftwood,57.08,89.99,2021-09-08,true
+P00028,HG-APP-00028,Driftwood Breeze Slipper,Apparel,Footwear,Driftwood,25.59,41.99,2021-10-03,true
+P00029,HG-OUT-00029,Tidewater Willow Camp Chair,Outdoor,Camping,Tidewater,33.36,62.99,2021-09-01,true
+P00030,HG-HOM-00030,Keel & Co Summit Towel Set, home,Bath,Keel & Co,17.18,29.99,2020-08-10,true
+P00031,HG-KIT-00031,Tidewater Pro Ladle,Kitchen,Utensils,Tidewater,10.85,16.99,2020-08-09,true
+P00032,HG-HOM-00032,Harbor Home Nordic Lamp,Home,Decor,Harbor Home,19.15,33.99,2018-01-31,true
+P00033,HG-OUT-00033,Anchor Labs Willow Pizza Oven, outdoor,Grills,Anchor Labs,213.98,369.99,2018-03-12,true
+P00034,HG-HOM-00034,Northpoint Nordic Vase,Home,Decor,Northpoint,26.03,49.99,2024-07-31,true
+P00035,HG-APP-00035,Tidewater Cedar Rain Jacket,Apparel,Outerwear,Tidewater,38.27,103.99,2020-08-11,true
+P00036,HG-APP-00036,Anchor Labs Harbor Vest,Apparel,Outerwear,Anchor Labs,65.58,106.99,2019-11-17,true
+P00037,HG-HOM-00037,Harbor Home Classic Pillow,Home,Bedding,Harbor Home,47.32,76.99,2018-01-20,true
+P00038,HG-ELE-00038,Tidewater Classic Speaker,Electronics,Audio,Tidewater,57.5,158.99,2019-03-16,false
+P00039,HG-ELE-00039,Anchor Labs Classic Earbuds,Electronics,Audio,Anchor Labs,44.57,103.99,2021-06-28,true
+P00040,HG-HOM-00040,Lighthouse Coastal Bath Mat,Home,Bath,Lighthouse,,28.99,2018-08-10,true

@@ -1,0 +1,44 @@
+id = "104.01"
+title = "Project structure & packaging"
+minutes = 45
+summary = "Lay out a Python project with src/, pyproject.toml, semantic versions, and entry points so anyone can install and run it."
+objectives = [
+    "Organise a package with the src/ layout and explain why it prevents import bugs",
+    "Read and write PEP 621 metadata in pyproject.toml",
+    "Parse and bump semantic version numbers (major.minor.patch)",
+    "Define CLI entry points and build a wheel with uv build",
+    "Include the essential project files: README, CHANGELOG, and LICENSE",
+]
+prerequisites = ["102.18"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "parse_version"
+hints = [
+    "Strip a leading 'v' if present, then split on '.' and check that there are exactly three non-negative integers.",
+    "Raise ValueError if the format is invalid (wrong number of parts, non-digits, or negative numbers).",
+]
+
+[[exercises]]
+name = "bump"
+hints = [
+    "Reuse parse_version(version) to get (major, minor, patch).",
+    "Increment the chosen part and reset smaller parts to 0; raise ValueError for unknown part names.",
+]
+
+[[exercises]]
+name = "validate_pyproject"
+hints = [
+    "Use tomllib.loads(toml_text) from the standard library. Catch tomllib.TOMLDecodeError and return a problem message.",
+    "Check for [project] with non-empty name, version (valid semver), and requires-python, plus [build-system].",
+]
+
+[[exercises]]
+name = "src_layout_paths"
+hints = [
+    "Normalise hyphens to underscores for the Python package directory under src/.",
+    "Return sorted relative paths including pyproject.toml, README.md, src/<pkg>/__init__.py, and tests/test_<pkg>.py.",
+]

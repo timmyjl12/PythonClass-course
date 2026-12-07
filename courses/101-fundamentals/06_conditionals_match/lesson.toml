@@ -1,0 +1,47 @@
+id = "101.06"
+title = "Conditionals & match"
+minutes = 40
+summary = "Make decisions in code with booleans, if/elif/else, conditional expressions, and structural pattern matching."
+objectives = [
+    "Combine comparisons with and, or, not, and chained comparisons",
+    "Predict the truthiness of common Python values",
+    "Write clear if/elif/else branches and one-line conditional expressions",
+    "Route structured data with match/case, OR-patterns, guards, and mapping patterns",
+]
+prerequisites = ["101.05"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = [
+    "101/Basics.ipynb#If Statements",
+    "101/Basics.ipynb#Match Statements",
+    "101/Basics.ipynb#Booleans",
+]
+
+[[exercises]]
+name = "shipping_fee"
+hints = [
+    "Store orders always have 0.0 shipping regardless of order total.",
+    "For non-store channels, return 5.99 if net_sales < 50 else 0.0.",
+]
+
+[[exercises]]
+name = "loyalty_tier"
+hints = [
+    "Check the highest threshold first (>= 10), then >= 5, then >= 2, else Bronze.",
+    "Use if / elif / elif / else so each order_count matches exactly one tier.",
+]
+
+[[exercises]]
+name = "describe_event"
+hints = [
+    "Use match event: with mapping patterns like case {'event_type': 'purchase', 'amount': amt}:.",
+    "Put the guarded VIP purchase case (if amt >= 100) before the plain purchase case, and return 'unknown' in case _:.",
+]
+
+[[exercises]]
+name = "is_valid_promo"
+hints = [
+    "Look up the promo with promos.get(code). If it is None, return False.",
+    "ISO date strings (YYYY-MM-DD) compare cleanly with chained comparisons: promo['start_date'] <= today <= promo['end_date'].",
+]

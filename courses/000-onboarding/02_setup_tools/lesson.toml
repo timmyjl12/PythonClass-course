@@ -1,0 +1,15 @@
+id = "000.02"
+title = "Setup: uv, VS Code, terminals & kernels"
+minutes = 25
+summary = "Understand how uv, virtual environments, VS Code, terminals, and course doctor keep your Python setup clean and reproducible."
+objectives = [
+    "Explain what uv, .venv, pyproject.toml, and uv.lock do",
+    "Open a terminal in VS Code and run commands through uv run",
+    "Read the output of course doctor and know how to fix common setup issues",
+    "Handle Windows PowerShell quirks such as execution policy and PATH",
+]
+prerequisites = ["000.01"]
+groups = ["core"]
+graded = false
+export = "html"
+legacy = ["SETUP.md", "README.md", "101/Jupyter.ipynb", ".vscode/settings.json"]

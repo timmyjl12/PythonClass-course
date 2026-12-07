@@ -1,0 +1,51 @@
+id = "101.08"
+title = "Functions"
+minutes = 50
+summary = "Package reusable logic with def, parameters, defaults, *args/**kwargs, closures, lambda, and pure functions."
+objectives = [
+    "Define typed, documented functions with positional, keyword, default, and keyword-only parameters",
+    "Avoid the mutable-default argument trap",
+    "Accept flexible inputs with *args and **kwargs",
+    "Explain LEGB scope and write closures and lambda key functions",
+    "Compose small pure functions to summarise Harbor Goods orders",
+]
+prerequisites = ["101.07"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/Functions.ipynb", "101/Basics.ipynb#Functions"]
+
+[[exercises]]
+name = "apply_discount"
+hints = [
+    "Validate first: if price < 0 or not (0 <= pct <= 1): raise ValueError(...).",
+    "Return round(price * (1 - pct), 2).",
+]
+
+[[exercises]]
+name = "top_n"
+hints = [
+    "Use sorted(rows, key=lambda r: r[key], reverse=True) so you do not mutate rows.",
+    "Slice the result with [:n] (and handle n <= 0 by returning []).",
+]
+
+[[exercises]]
+name = "make_tax_calculator"
+hints = [
+    "Define an inner function def calc(amount: float) -> float: inside make_tax_calculator and return calc.",
+    "Inside calc, return round(amount * (1 + rate), 2).",
+]
+
+[[exercises]]
+name = "safe_append"
+hints = [
+    "Never use items=[] as a default! Use items=None and check if items is None: items = [].",
+    "Append item to items (or a copy) and return the list.",
+]
+
+[[exercises]]
+name = "describe"
+hints = [
+    "Format positional args with str(a) and keyword args as f'{k}={v}' sorted by key.",
+    "Join all parts with ', ' so describe(1, 2, a='x') returns '1, 2, a=x'.",
+]

@@ -1,0 +1,51 @@
+id = "101.11"
+title = "Files, pathlib, CSV & JSON"
+minutes = 50
+summary = "Read and write text, CSV, JSON, and JSONL files safely using pathlib and context managers."
+objectives = [
+    "Build and inspect cross-platform file paths with pathlib.Path",
+    "Read and write UTF-8 text files safely with read_text, write_text, and with open",
+    "Parse and write tabular CSV files using csv.DictReader and csv.DictWriter",
+    "Load and save structured data with json and line-delimited JSON (JSONL)",
+    "Use tempfile.TemporaryDirectory so scripts never leave stray files behind",
+]
+prerequisites = ["101.10"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/Files.ipynb", "helpers/pythonClass.txt"]
+
+[[exercises]]
+name = "count_lines"
+hints = [
+    "Open the file with `Path(path).open(encoding='utf-8')` and count iterations.",
+    "`with Path(path).open(encoding='utf-8') as f: return sum(1 for _ in f)` handles empty files too.",
+]
+
+[[exercises]]
+name = "read_stores"
+hints = [
+    "Open the CSV with `newline=''` and `encoding='utf-8'`, then pass the file to `csv.DictReader`.",
+    "`return list(csv.DictReader(f))` returns a list of dicts, one per row.",
+]
+
+[[exercises]]
+name = "write_summary_json"
+hints = [
+    "Convert `path` to a `Path`, ensure its parent exists if needed, and open it for writing (`'w'`, `encoding='utf-8'`).",
+    "Use `json.dump(data, f, indent=2, sort_keys=True)` and return `Path(path)`.",
+]
+
+[[exercises]]
+name = "jsonl_event_counts"
+hints = [
+    "JSONL has one JSON object per line — skip blank lines and call `json.loads(line)` on each.",
+    "Count `record['event_type']` with a dict or `collections.Counter` and return a plain `dict`.",
+]
+
+[[exercises]]
+name = "find_files"
+hints = [
+    "Normalise `suffix` so it starts with a dot (e.g. `'.csv'`).",
+    "Use `Path(folder).iterdir()` (or `glob`), keep only files (`p.is_file()`) with `p.suffix == suffix`, and return `sorted(p.name for p in ...)`.",
+]

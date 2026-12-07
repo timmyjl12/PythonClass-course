@@ -1,0 +1,45 @@
+id = "104.08"
+title = "Embeddings, search & RAG"
+minutes = 55
+summary = "Turn text into vectors, retrieve the most relevant product descriptions with cosine similarity, and assemble grounded RAG prompts."
+objectives = [
+    "Explain how text embeddings map similar meanings to nearby vectors",
+    "Compute cosine similarity between two NumPy vectors",
+    "Split long documents into overlapping chunks",
+    "Rank candidate documents with top-k vector search and measure hit@k",
+    "Assemble a character-budgeted RAG context for an LLM",
+]
+prerequisites = ["104.07"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = []
+
+[[exercises]]
+name = "cosine"
+hints = [
+    "Cosine similarity is the dot product divided by the product of the two L2 norms.",
+    "Use `np.dot(a, b)` and `np.linalg.norm`. Return 0.0 if either vector has zero norm.",
+]
+
+[[exercises]]
+name = "chunk_text"
+hints = [
+    "Step forward by `step = size - overlap` from index 0 until the end of the text.",
+    "Validate `size > 0` and `0 <= overlap < size`; return `[]` for an empty string.",
+]
+
+[[exercises]]
+name = "top_k"
+hints = [
+    "Compute cosine similarities between `query_vec` and every row of `matrix`.",
+    "Use `np.argsort(-scores)[:k]` and convert to plain Python `int`s.",
+]
+
+[[exercises]]
+name = "build_context"
+hints = [
+    "Iterate through `idxs`, look up `docs[i]`, and join them with `'\n\n'` while staying within `max_chars`.",
+    "Stop adding documents once the next block would push the total length over `max_chars`.",
+]

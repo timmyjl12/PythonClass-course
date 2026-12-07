@@ -1,0 +1,32 @@
+id = "103.10"
+title = "Capstone: end-to-end medallion pipeline"
+minutes = 75
+summary = "Build a complete Bronze, Silver and Gold PySpark pipeline with quality checks and verify the Gold table against a pandas reference."
+objectives = [
+    "Assemble a full Bronze, Silver and Gold pipeline function in PySpark",
+    "Write idempotent Parquet outputs for every medallion layer",
+    "Run automated data-quality checks across Silver and Gold outputs",
+    "Reconcile a Spark Gold aggregate against an independent pandas reference",
+]
+prerequisites = ["103.09"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = []
+
+[[exercises]]
+name = "run_pipeline"
+hints = [
+    "Read orders.csv, order_items.csv, products.csv, and stores.csv from Path(raw_dir) and write Bronze Parquet tables under Path(out_dir) / 'bronze'.",
+    "Use left joins so missing order, product, and store references are still visible. Assign one reason per rejected line, persist quarantine/order_items, and report rejected_items.",
+    "Reconcile Bronze item rows to accepted Silver rows plus quarantined rows. Aggregate accepted lines from completed orders into gold/daily_sales.",
+]
+
+[[exercises]]
+name = "validate_medallion_outputs"
+hints = [
+    "Read silver/orders, silver/order_items, and gold/daily_sales from Path(out_dir) using spark.read.parquet.",
+    "Return a dict with keys silver_orders_unique, silver_orders_valid_dates, silver_items_positive_qty, gold_non_empty, and gold_positive_sales.",
+]

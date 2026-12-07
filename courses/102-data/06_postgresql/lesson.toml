@@ -1,0 +1,46 @@
+id = "102.06"
+title = "PostgreSQL & SQLAlchemy Core"
+minutes = 60
+summary = "Work with client/server SQL databases using SQLAlchemy 2 Core: connection URLs, transactions, upserts, bulk inserts, and the repository pattern."
+objectives = [
+    "Build database connection URLs safely from environment variables",
+    "Define tables and run transactions with SQLAlchemy 2 Core",
+    "Perform idempotent upserts (ON CONFLICT) and bulk inserts",
+    "Understand PostgreSQL COPY, connection pooling, and the repository pattern",
+    "Connect to an optional local PostgreSQL instance when PYCLASS_PG_URL is set",
+]
+prerequisites = ["102.05"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+requires = ["postgres"]
+legacy = ["102/Databases/postgres.ipynb", "102/Databases/build_postgres.py"]
+
+[[exercises]]
+name = "create_tables"
+hints = [
+    "Define a `MetaData()` and a `Table('products', metadata, Column('product_id', String, primary_key=True), Column('product_name', String, nullable=False), Column('unit_price', Float, nullable=False))`.",
+    "Call `metadata.create_all(engine)` and return the `Table` object.",
+]
+
+[[exercises]]
+name = "upsert_product"
+hints = [
+    "Use `sqlalchemy.dialects.sqlite.insert` (which supports `.on_conflict_do_update(...)`, just like PostgreSQL's dialect).",
+    "`stmt = sqlite_insert(table).values(**row).on_conflict_do_update(index_elements=['product_id'], set_={'product_name': row['product_name'], 'unit_price': row['unit_price']})` then `conn.execute(stmt)`.",
+]
+
+[[exercises]]
+name = "bulk_insert"
+hints = [
+    "Passing a list of dicts to `conn.execute(insert(table), list(rows))` executes a fast executemany batch.",
+    "Handle an empty `rows` list cleanly by returning `0` without executing an empty insert.",
+]
+
+[[exercises]]
+name = "get_connection_url"
+hints = [
+    "If `PYCLASS_PG_URL` is in `env` and non-empty, return it directly; otherwise assemble from `PGHOST`, `PGPORT` (default 5432), `PGDATABASE`, `PGUSER`, `PGPASSWORD`.",
+    "Raise `ValueError` if required keys are missing when `PYCLASS_PG_URL` is not set.",
+]

@@ -1,0 +1,45 @@
+id = "104.07"
+title = "LLM APIs & structured outputs"
+minutes = 50
+summary = "Call chat models cleanly, budget tokens and cost, extract validated pydantic objects, and keep secrets and PII out of prompts."
+objectives = [
+    "Structure system, user, and assistant chat messages",
+    "Estimate token counts and prompt costs before calling an API",
+    "Extract validated pydantic models from LLM responses",
+    "Design grounded prompts that avoid leaking secrets or PII",
+    "Switch between the offline MockLLM and a real OpenAI-compatible provider via environment variables",
+]
+prerequisites = ["104.06"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = []
+
+[[exercises]]
+name = "build_messages"
+hints = [
+    "Return a list of two dicts, each with 'role' and 'content' keys.",
+    "Strip surrounding whitespace from system and user; raise ValueError if user is empty after stripping.",
+]
+
+[[exercises]]
+name = "estimate_tokens"
+hints = [
+    "English text averages roughly 4 characters per token.",
+    "Return 0 for an empty string, otherwise max(1, round(len(text) / 4)).",
+]
+
+[[exercises]]
+name = "summarise_orders_prompt"
+hints = [
+    "Compute total completed orders, total net_sales, and average order value from the DataFrame.",
+    "Format a concise prompt string containing the word 'Summarise' and those three numbers, with no customer names or emails.",
+]
+
+[[exercises]]
+name = "parse_structured"
+hints = [
+    "Call llm.chat(...) passing messages and response_model=model.",
+    "Return result.parsed (raising ValueError if it is None).",
+]

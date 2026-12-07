@@ -1,0 +1,51 @@
+id = "101.02"
+title = "Variables, numbers & math"
+minutes = 45
+summary = "Store values in named variables, do arithmetic accurately, handle decimals for money, and format numbers cleanly."
+objectives = [
+    "Assign values to clear variable names and inspect their types",
+    "Use int, float, bool, and None appropriately",
+    "Apply arithmetic operators including //, %, and ** with correct precedence",
+    "Avoid floating-point surprises using round() and decimal.Decimal",
+    "Format numbers as currency and percentages with f-strings",
+]
+prerequisites = ["101.01"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/MathBasics/math.ipynb", "101/Basics.ipynb#Variables/Numbers/Type Conversions"]
+
+[[exercises]]
+name = "line_total"
+hints = [
+    "Multiply quantity by unit_price, then apply the fractional discount: `1 - discount_pct` (0.10 means 10% off).",
+    "Wrap the result in `round(..., 2)` so you return dollars and cents.",
+]
+
+[[exercises]]
+name = "split_bill"
+hints = [
+    "Work in whole cents (`cents = round(total * 100)`) so floating-point rounding never loses a penny.",
+    "Use `divmod(cents, people)` to get the base share and remainder; add 1 cent to the first `remainder` people, then divide each by 100.",
+]
+
+[[exercises]]
+name = "celsius_to_fahrenheit"
+hints = [
+    "The formula is `c * 9 / 5 + 32`.",
+    "Return the float directly (for example, `0` Celsius is `32.0` Fahrenheit).",
+]
+
+[[exercises]]
+name = "format_money"
+hints = [
+    "Use an f-string with a comma thousands separator and 2 decimal places: `f\"${x:,.2f}\"`.",
+    "For negative numbers like `-12.5`, put the minus sign before the dollar sign: `f\"-${abs(x):,.2f}\"` if `x < 0`.",
+]
+
+[[exercises]]
+name = "average_order_value"
+hints = [
+    "Divide `sum(totals)` by `len(totals)` (or use `statistics.mean(totals)`).",
+    "Handle an empty list by returning `0.0` (or check `if not totals: return 0.0`) and round to 2 decimal places.",
+]

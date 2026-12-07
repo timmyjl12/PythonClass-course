@@ -1,0 +1,37 @@
+id = "104.06"
+title = "Docker: package and run a service"
+minutes = 45
+summary = "Read and write Dockerfile and Compose recipes for a FastAPI service without building images during the lesson."
+objectives = [
+    "Explain the difference between an image and a container",
+    "Write a multi-stage Dockerfile that installs locked dependencies with uv",
+    "Keep unwanted files out of a build context with .dockerignore",
+    "Describe health checks and connect an app to Postgres with Compose",
+]
+prerequisites = ["104.05"]
+groups = ["core"]
+requires = ["docker"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "dockerfile"
+hints = [
+    "Use one stage to sync dependencies with uv, then begin a fresh Python runtime stage.",
+    "Copy the virtual environment from the build stage, add it to PATH, and use a JSON array for CMD.",
+]
+
+[[exercises]]
+name = "lint_dockerfile"
+hints = [
+    "Split each nonblank, noncomment line into its instruction and its argument; compare instruction names in uppercase.",
+    "Look at the final FROM and CMD, and look for USER instructions only after the final FROM.",
+]
+
+[[exercises]]
+name = "compose_services"
+hints = [
+    "Start with a top-level services mapping containing app and db.",
+    "The dependency condition is service_healthy; give db a pg_isready health check and use environment interpolation for the password.",
+]

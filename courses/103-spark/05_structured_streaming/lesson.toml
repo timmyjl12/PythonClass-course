@@ -1,0 +1,38 @@
+id = "103.05"
+title = "Structured Streaming"
+minutes = 50
+summary = "Process arriving Harbor web_events JSONL files with Spark Structured Streaming, watermarks, windowed counts, and checkpoints."
+objectives = [
+    "Read arriving JSONL files as a streaming DataFrame with an explicit schema",
+    "Handle late-arriving events using event-time watermarks and time windows",
+    "Run finite streaming micro-batches with trigger(availableNow=True) and checkpoints",
+    "Explain how Databricks Auto Loader (cloudFiles) scales file ingestion",
+]
+prerequisites = ["103.04"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = ["103/notebooks/05_streaming_autoloader.py"]
+
+[[exercises]]
+name = "event_schema"
+hints = [
+    "Build a StructType with 10 StringType fields matching Harbor web_events JSONL keys.",
+    "Fields: event_id, session_id, event_ts, ingested_ts, customer_id, event_type, product_id, page, device, referrer (all StringType, nullable=True).",
+]
+
+[[exercises]]
+name = "stream_event_counts"
+hints = [
+    "Use spark.readStream.schema(event_schema()).json(str(input_dir)), cast event_ts with F.to_timestamp, and add .withWatermark('event_ts', '1 hour').",
+    "Group by F.window('event_ts', '1 hour') and 'event_type', count as 'event_count', write Parquet in append mode with trigger(availableNow=True) and checkpointLocation, awaitTermination(), then spark.read.parquet(str(output_dir)).",
+]
+
+[[exercises]]
+name = "stream_filter_purchases"
+hints = [
+    "Read JSON stream with event_schema(), filter F.col('event_type') == 'purchase', and write Parquet in append mode.",
+    "Use .trigger(availableNow=True), .option('checkpointLocation', str(checkpoint_dir)), .start(str(output_dir)), .awaitTermination(), then return spark.read.parquet(str(output_dir)).",
+]

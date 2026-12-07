@@ -1,0 +1,46 @@
+id = "103.07"
+title = "Medallion architecture & Lakeflow pipelines"
+minutes = 55
+summary = "Structure data pipelines into Bronze, Silver and Gold layers with idempotent writes, quality expectations, and Lakeflow Declarative Pipelines syntax."
+objectives = [
+    "Separate raw ingestion (Bronze), cleaned tables (Silver) and business aggregates (Gold)",
+    "Clean messy raw exports in PySpark with date parsing, currency stripping and deduplication",
+    "Enforce data-quality expectations and quarantine or count failing rows",
+    "Write idempotent pipeline outputs that can be re-run safely",
+    "Read and translate Lakeflow Declarative Pipelines (formerly DLT) Python syntax",
+]
+prerequisites = ["103.06"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = []
+
+[[exercises]]
+name = "clean_orders_silver"
+hints = [
+    "Use F.coalesce with F.to_date for 'yyyy-MM-dd', 'MM/dd/yyyy', and 'dd-MMM-yyyy'.",
+    "Strip '$' and ',' from order_total with F.regexp_replace before casting to double, then dropDuplicates(['order_id']).",
+]
+
+[[exercises]]
+name = "clean_products_silver"
+hints = [
+    "Use F.initcap(F.trim(F.col('category'))) to standardize category names.",
+    "Cast unit_cost and list_price to double and dropDuplicates(['product_id']).",
+]
+
+[[exercises]]
+name = "build_gold_daily_sales"
+hints = [
+    "Filter silver_orders_df to status == 'completed', then join items on order_id, products on product_id, and stores on store_id.",
+    "Group by order_date, region, category and compute countDistinct('order_id') as order_count and round(sum('net_amount'), 2) as total_sales.",
+]
+
+[[exercises]]
+name = "check_expectations"
+hints = [
+    "For each rule_name, expr_str in rules.items(), evaluate F.expr(expr_str) on df.",
+    "Count rows where the expression is True (passed) vs False or null (failed), and set ok = (failed == 0).",
+]

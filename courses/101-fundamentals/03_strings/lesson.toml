@@ -1,0 +1,50 @@
+id = "101.03"
+title = "Strings & f-strings"
+minutes = 45
+summary = "Work with text in Python: indexing, slicing, string methods, immutability, and formatting with f-strings."
+objectives = [
+    "Create strings with quotes, escapes, and multi-line literals",
+    "Index, slice, and search strings with `in` and `.find()`",
+    "Clean and transform text using common string methods",
+    "Format numbers, alignment, and debug output with f-strings",
+]
+prerequisites = ["101.02"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/Basics.ipynb#Strings/Printing/String Methods/Modern F-String Features"]
+
+[[exercises]]
+name = "clean_name"
+hints = [
+    "Use `.strip()` to remove leading and trailing whitespace.",
+    "Chain `.strip().title()` to capitalise each word.",
+]
+
+[[exercises]]
+name = "email_domain"
+hints = [
+    "Split the email on `'@'` and take the part after it.",
+    "Use `email.strip().split('@')[-1].lower()`.",
+]
+
+[[exercises]]
+name = "make_sku"
+hints = [
+    "Take the first 3 letters of `category` in uppercase, and zero-pad `n` to 5 digits.",
+    "Use an f-string: `f'HG-{category.strip()[:3].upper()}-{n:05d}'`.",
+]
+
+[[exercises]]
+name = "initials"
+hints = [
+    "Split the name on whitespace with `.split()` (no arguments handles extra spaces).",
+    "Take the first character of each word, uppercase it, and join with `'.'`, plus a trailing `'.'`.",
+]
+
+[[exercises]]
+name = "receipt_line"
+hints = [
+    "Build the left side (`f'{name} x{qty}'`) and right side (`f'${price:,.2f}'`).",
+    "Pad the space between them so the total length is `width` (or at least one space if it's wider).",
+]

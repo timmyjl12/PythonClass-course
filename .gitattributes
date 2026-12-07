@@ -1,0 +1,172 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# =============================================================================
+# Jupyter Notebooks
+# =============================================================================
+*.ipynb text eol=lf
+# Note: Consider using nbstripout to automatically strip outputs
+# Install: pip install nbstripout
+# Configure: nbstripout --install --attributes .gitattributes
+# Then uncomment the line below:
+# *.ipynb filter=nbstripout
+
+# =============================================================================
+# Python Source Files
+# =============================================================================
+*.py text eol=lf diff=python
+*.pyw text eol=lf diff=python
+*.pyx text eol=lf diff=python
+*.pyi text eol=lf diff=python
+
+# =============================================================================
+# Documentation and Text Files
+# =============================================================================
+*.md text eol=lf
+*.txt text eol=lf
+*.rst text eol=lf
+README text eol=lf
+LICENSE text eol=lf
+CHANGELOG text eol=lf
+
+# =============================================================================
+# Configuration Files
+# =============================================================================
+*.json text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.cfg text eol=lf
+*.ini text eol=lf
+*.conf text eol=lf
+requirements*.txt text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# =============================================================================
+# Shell Scripts
+# =============================================================================
+*.sh text eol=lf
+*.bash text eol=lf
+
+# =============================================================================
+# Windows Scripts
+# =============================================================================
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=lf
+
+# =============================================================================
+# Web Files
+# =============================================================================
+*.html text eol=lf diff=html
+*.css text eol=lf diff=css
+*.js text eol=lf diff=javascript
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+
+# =============================================================================
+# Data Files
+# =============================================================================
+*.csv text eol=lf
+*.tsv text eol=lf
+*.sql text eol=lf
+*.xml text eol=lf
+
+# =============================================================================
+# Database Files (Binary)
+# =============================================================================
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+
+# =============================================================================
+# Python Pickle and NumPy (Binary)
+# =============================================================================
+*.pkl binary
+*.pickle binary
+*.npy binary
+*.npz binary
+
+# =============================================================================
+# Data Science Binary Formats
+# =============================================================================
+*.parquet binary
+*.feather binary
+*.hdf5 binary
+*.h5 binary
+
+# =============================================================================
+# Images (Binary)
+# =============================================================================
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.bmp binary
+*.tiff binary
+*.webp binary
+# SVG is text-based
+*.svg text eol=lf
+
+# =============================================================================
+# Excel and Office Files (Binary)
+# =============================================================================
+*.xlsx binary
+*.xls binary
+*.xlsm binary
+*.xlsb binary
+*.doc binary
+*.docx binary
+*.ppt binary
+*.pptx binary
+
+# =============================================================================
+# Archive Files (Binary)
+# =============================================================================
+*.zip binary
+*.tar binary
+*.gz binary
+*.tgz binary
+*.bz2 binary
+*.7z binary
+*.rar binary
+
+# =============================================================================
+# Python Compiled Files (Binary)
+# =============================================================================
+*.pyc binary
+*.pyo binary
+*.pyd binary
+
+# =============================================================================
+# Shared Libraries (Binary)
+# =============================================================================
+*.so binary
+*.dll binary
+*.dylib binary
+*.exe binary
+
+# =============================================================================
+# Font Files (Binary)
+# =============================================================================
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.eot binary
+
+# =============================================================================
+# PDF Files (Binary)
+# =============================================================================
+*.pdf binary
+
+# =============================================================================
+# Golden data: must stay byte-identical on every OS (hash-checked in CI)
+# =============================================================================
+data/tiny/** -text
+uv.lock text eol=lf
+*.toml text eol=lf
+

@@ -1,0 +1,52 @@
+id = "102.03"
+title = "GroupBy, pivots, rolling & year-over-year"
+minutes = 60
+summary = "Turn thousands of orders into the numbers a business runs on: totals by group, cross-tabs, trends and growth."
+objectives = [
+    "Aggregate with groupby and named aggregation",
+    "Build complete monthly series with resample",
+    "Reshape results with pivot_table",
+    "Smooth noisy series with rolling windows",
+    "Compute month-over-month and year-over-year growth correctly",
+]
+prerequisites = []
+groups = ["core"]
+graded = true
+export = "html"
+max_seconds = 180
+legacy = ["102/Pandas/240_yoy.ipynb", "102/Pandas/rolling_sum.ipynb", "102/Pandas/Data Analysis.ipynb", "102/Pandas/Pandas_complete_example_1.ipynb#YTD"]
+
+[[exercises]]
+name = "sales_by_category"
+hints = [
+    "Join order_items to products on product_id, then group by category.",
+    "`items.merge(products[['product_id','category']], on='product_id').groupby('category')['net_amount'].sum()`. Then sort and round.",
+]
+
+[[exercises]]
+name = "monthly_sales"
+hints = [
+    "Only completed orders count. Set order_date as the index, then resample.",
+    "`orders[orders.status == 'completed'].set_index('order_date')['net_sales'].resample('MS').sum()`",
+]
+
+[[exercises]]
+name = "yoy_growth"
+hints = [
+    "Twelve months back is `shift(12)`, or use `pct_change(12)`.",
+    "`(monthly.pct_change(12) * 100).round(1)`. The first 12 values are NaN, which is expected.",
+]
+
+[[exercises]]
+name = "rolling_mean"
+hints = [
+    "Series have a `.rolling(window)` method; follow it with an aggregation.",
+    "`series.rolling(window, min_periods=1).mean()`",
+]
+
+[[exercises]]
+name = "ytd_by_year"
+hints = [
+    "Year-to-date resets every January: group by year, then take a running total.",
+    "`monthly.groupby(monthly.index.year).cumsum()`",
+]

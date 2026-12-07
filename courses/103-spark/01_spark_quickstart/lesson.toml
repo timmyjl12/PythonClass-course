@@ -1,0 +1,45 @@
+id = "103.01"
+title = "Spark quickstart"
+minutes = 45
+summary = "Start a local SparkSession, understand lazy evaluation and query plans, and aggregate Harbor orders with PySpark DataFrames."
+objectives = [
+    "Explain when to use Spark and how the driver coordinates executors",
+    "Distinguish lazy transformations from actions that trigger execution",
+    "Read Parquet files and aggregate Harbor orders with the PySpark DataFrame API",
+    "Inspect a physical query plan with explain()",
+]
+prerequisites = ["102.18"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = ["103/notebooks/01_quickstart.py"]
+
+[[exercises]]
+name = "completed_orders"
+hints = [
+    "Use `.filter(...)` on the DataFrame with `F.col('status') == 'completed'`.",
+    "`return orders_df.filter(F.col('status') == 'completed')`",
+]
+
+[[exercises]]
+name = "sales_by_channel"
+hints = [
+    "Filter to completed orders first, then `.groupBy('channel').agg(...)`.",
+    "Use `F.count('*').alias('order_count')` and `F.round(F.sum('net_sales'), 2).alias('total_sales')`, then `.orderBy(F.desc('total_sales'))`.",
+]
+
+[[exercises]]
+name = "high_value_orders"
+hints = [
+    "Filter where `order_total >= min_total`, then call an action that returns a Python integer.",
+    "`return orders_df.filter(F.col('order_total') >= min_total).count()`",
+]
+
+[[exercises]]
+name = "top_stores"
+hints = [
+    "Filter to completed orders, group by `store_id`, sum `net_sales` (rounded to 2 decimals), sort descending, and `.limit(n).collect()`.",
+    "Convert each `Row` to a `(row['store_id'], float(row['total_sales']))` tuple.",
+]

@@ -1,0 +1,6 @@
+store_id,store_name,store_type,city,state,region,opened_date,square_feet
+S000,Harbor Goods Online,Online,Boston,MA,Online,2015-03-01,0
+S001,Harbor Goods Phoenix,Neighborhood,Phoenix,AZ,Southwest,2014-08-16,11600
+S002,Harbor Goods Albany,Neighborhood,Albany,NY,Northeast,2014-09-19,7100
+S003,Harbor Goods Providence,Outlet,Providence,RI,Northeast,2014-04-10,10600
+S004,Harbor Goods Nashville,Flagship,Nashville,TN,Southeast,2017-11-02,58200

@@ -1,0 +1,49 @@
+id = "102.08"
+title = "Visualization"
+minutes = 60
+summary = "Turn tables into clear, accessible charts with matplotlib, seaborn, and Plotly Express, and export them for reports."
+objectives = [
+    "Choose the right chart type for trends, comparisons, distributions, and relationships",
+    "Build publication-ready charts with matplotlib fig/ax, currency axis formatters, and small multiples",
+    "Create interactive charts with Plotly Express using colour-blind-safe palettes",
+    "Export figures cleanly to PNG and standalone HTML without displaying a GUI window",
+]
+prerequisites = ["102.07"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = [
+    "102/Graphing/Graphing.ipynb",
+    "102/Graphing/build_graphing_nb.py",
+    "101/plotly.ipynb",
+    "102/Graphing/Graphing copy.ipynb",
+]
+
+[[exercises]]
+name = "monthly_line"
+hints = [
+    "Create a figure and axes with `fig, ax = plt.subplots()`, then call `ax.plot(monthly.index, monthly.values)`.",
+    "Set a non-empty title (`ax.set_title(...)`) and y-axis label (`ax.set_ylabel(...)`), then return `ax`.",
+]
+
+[[exercises]]
+name = "category_bar_plotly"
+hints = [
+    "Sort the DataFrame by `net_sales` ascending so the largest bar sits at the top of a horizontal bar chart.",
+    "Call `px.bar(df.sort_values('net_sales'), x='net_sales', y='category', orientation='h', title=...)` and return the figure.",
+]
+
+[[exercises]]
+name = "save_png"
+hints = [
+    "Convert `path` to a `Path`, make sure its parent directory exists, and call `fig.savefig(path, dpi=150, bbox_inches='tight')`.",
+    "Return the `Path` object pointing to the saved file.",
+]
+
+[[exercises]]
+name = "currency_formatter"
+hints = [
+    "Import `FuncFormatter` from `matplotlib.ticker`.",
+    "Return `FuncFormatter(lambda x, pos: f'${x:,.0f}')` so 12500 formats as '$12,500'.",
+]

@@ -1,0 +1,43 @@
+id = "104.02"
+title = "Code quality: Ruff, typing & complexity"
+minutes = 45
+summary = "Keep Python code clean and maintainable with Ruff, type hints, pre-commit hooks, and AST complexity checks."
+objectives = [
+    "Format and lint Python code automatically with Ruff",
+    "Configure pre-commit hooks to catch issues before commit",
+    "Measure branching complexity using Python's ast module",
+    "Spot and count TODO comments in source code",
+]
+prerequisites = ["104.01"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "fix_style"
+hints = [
+    "Run Ruff's formatter on stdin using `subprocess.run([sys.executable, '-m', 'ruff', 'format', '-'], input=code, text=True, capture_output=True, check=True)`.",
+    "Return `result.stdout` from the completed process.",
+]
+
+[[exercises]]
+name = "count_todo"
+hints = [
+    "Scan comments for the word `TODO` (case-insensitive). Strings like `'TODO'` are not comments.",
+    "Use `tokenize.generate_tokens(io.StringIO(code).readline)` and match the word `TODO` in each comment token with a case-insensitive regular expression.",
+]
+
+[[exercises]]
+name = "cyclomatic_estimate"
+hints = [
+    "Parse the code with `ast.parse(code)` and start the complexity counter at 1.",
+    "Add 1 for each decision node: `ast.If`, `ast.For`, `ast.AsyncFor`, `ast.While`, `ast.ExceptHandler`, `ast.IfExp`, and `len(node.values) - 1` for `ast.BoolOp`.",
+]
+
+[[exercises]]
+name = "precommit_config"
+hints = [
+    "Return a dict with a `'repos'` list containing at least one repo entry.",
+    "Include a ruff-pre-commit repo (`https://github.com/astral-sh/ruff-pre-commit`) with `rev` and `hooks` containing `ruff` and `ruff-format`.",
+]

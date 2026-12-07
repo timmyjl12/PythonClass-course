@@ -1,0 +1,36 @@
+id = "104.03"
+title = "Advanced testing: fixtures, mocks & Hypothesis"
+minutes = 50
+summary = "Write reliable, fast tests with pytest fixtures, parametrize, unittest.mock, test doubles for time, and Hypothesis property-based testing."
+objectives = [
+    "Use pytest fixtures and parametrize to avoid duplicated test setup",
+    "Isolate network and clock dependencies with mocks and test doubles",
+    "Write property-based tests with Hypothesis to uncover edge cases",
+    "Design retry logic that can be verified deterministically without sleeping",
+]
+prerequisites = ["104.02"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "normalise_sku"
+hints = [
+    "Strip surrounding whitespace, convert to uppercase, and replace internal runs of whitespace or underscores with a single hyphen.",
+    'Use `re.sub(r"[\s_-]+", "-", s.upper()).strip("-")`; raise `ValueError` if empty.',
+]
+
+[[exercises]]
+name = "RetryingFetcher"
+hints = [
+    "Store `fetch_fn` and `max_attempts` (default 3) in `__init__`.",
+    "Catch `TimeoutError` and `ConnectionError` in the loop and re-raise on the last attempt. Let other errors propagate immediately.",
+]
+
+[[exercises]]
+name = "freeze_now"
+hints = [
+    "Return a wrapper that calls `func` with its original arguments plus `now=at`.",
+    "Accept `*args` and `**kwargs` in the wrapper. Use `DEFAULT_FROZEN_TIME` when `at` is omitted.",
+]

@@ -1,0 +1,37 @@
+id = "104.09"
+title = "Tool calling & agents"
+minutes = 55
+summary = "Let an LLM call Python functions safely using JSON schemas, allow-listed dispatch, and a bounded agent loop."
+objectives = [
+    "Generate an OpenAI-compatible tool JSON schema from a Python function",
+    "Dispatch a model's ToolCall against an explicit allow-list of functions",
+    "Run a bounded agent loop with max_steps guardrails",
+    "Build Harbor Goods sales-assistant tools over real data",
+]
+prerequisites = ["104.08"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = []
+
+[[exercises]]
+name = "tool_schema"
+hints = [
+    "Inspect the function with inspect.signature(func) and typing.get_type_hints(func).",
+    "Return {'type': 'function', 'function': {'name': ..., 'description': ..., 'parameters': {'type': 'object', 'properties': ..., 'required': ...}}}.",
+]
+
+[[exercises]]
+name = "dispatch"
+hints = [
+    "Check whether tool_call.name is in tools; if not, raise ValueError (allow-list guardrail).",
+    "Call tools[tool_call.name](**tool_call.arguments) and return the result as a string (or JSON string).",
+]
+
+[[exercises]]
+name = "run_agent"
+hints = [
+    "Build tool schemas once, start messages with a user message, and loop up to max_steps times.",
+    "If result.tool_calls is empty, return result.content. Otherwise dispatch each call, append a {'role': 'tool', 'content': ...} message, and continue. Raise RuntimeError if max_steps is exceeded.",
+]

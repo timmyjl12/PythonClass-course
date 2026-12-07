@@ -1,0 +1,45 @@
+id = "102.04"
+title = "Excel automation"
+minutes = 60
+summary = "Read, format, chart, and update multi-sheet Excel workbooks programmatically with pandas, XlsxWriter, and openpyxl."
+objectives = [
+    "Inspect and read multi-sheet Excel workbooks with pandas and openpyxl",
+    "Create formatted reports with XlsxWriter (number formats, freeze panes, autofilters, tables, charts, conditional formatting)",
+    "Edit existing workbooks and add Excel formulas with openpyxl",
+    "Extract rectangular cell ranges cleanly",
+    "Understand what Python can and cannot do with .xlsm / VBA macros",
+]
+prerequisites = ["102.03"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = ["102/Pandas/Excel.ipynb"]
+
+[[exercises]]
+name = "sheet_names"
+hints = [
+    "Use `pd.ExcelFile(path).sheet_names` or `openpyxl.load_workbook(path, read_only=True).sheetnames`.",
+    "Remember to close the workbook/ExcelFile (use a `with` block or call `.close()`).",
+]
+
+[[exercises]]
+name = "write_with_formats"
+hints = [
+    "Use `pd.ExcelWriter(path, engine='xlsxwriter')` and access `writer.book` and `writer.sheets['Summary']`.",
+    "Call `ws.freeze_panes(1, 0)` and apply a currency format like `'$#,##0.00'` to numeric columns with `ws.set_column(...)`.",
+]
+
+[[exercises]]
+name = "add_total_row"
+hints = [
+    "Open the workbook with `openpyxl.load_workbook(path)`, select `ws = wb[sheet]`, and inspect `ws.max_row`.",
+    "Write `'Total'` in column 1 of `ws.max_row + 1` and `f'=SUM({col_letter}2:{col_letter}{last_row})'` for each numeric column, then `wb.save(path)`.",
+]
+
+[[exercises]]
+name = "read_range"
+hints = [
+    "In openpyxl, `ws[cell_range]` (e.g. `ws['A1:C5']`) returns a tuple of rows of Cell objects.",
+    "Convert with `[[cell.value for cell in row] for row in ws[cell_range]]` and close the workbook.",
+]

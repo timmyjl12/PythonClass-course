@@ -1,0 +1,51 @@
+id = "101.17"
+title = "Standard-library tour"
+minutes = 45
+summary = "Reach for Python's built-in modules first: collections, itertools, functools, datetime with zoneinfo, statistics, random, pathlib, StrEnum, and tomllib."
+objectives = [
+    "Count, group, and buffer data with collections (Counter, defaultdict, namedtuple, deque)",
+    "Process sequences lazily with itertools (batched, groupby, chain, accumulate, pairwise)",
+    "Speed up and adapt functions with functools (cache, partial, reduce)",
+    "Convert timezone-aware timestamps with datetime and zoneinfo",
+    "Model fixed choices with enum.StrEnum and read config files with tomllib",
+]
+prerequisites = ["101.16"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/modern_python_examples.ipynb", "101/ModernPython_3_12.md", "101/Python101_CheatSheet.md"]
+
+[[exercises]]
+name = "top_products"
+hints = [
+    "`collections.Counter(product_ids)` counts every item in one pass.",
+    "Use `.most_common(n)` to return the top `n` `(product_id, count)` pairs.",
+]
+
+[[exercises]]
+name = "batches"
+hints = [
+    "Python 3.12 added `itertools.batched(iterable, n)` for fixed-size chunks.",
+    "Convert each tuple from `batched(ids, size)` into a `list`: `[list(b) for b in batched(ids, size)]`.",
+]
+
+[[exercises]]
+name = "to_local"
+hints = [
+    "Parse the ISO timestamp with `datetime.fromisoformat(ts_utc_iso)`.",
+    "Convert with `.astimezone(ZoneInfo(tz))` and format back with `.isoformat()`.",
+]
+
+[[exercises]]
+name = "parse_channel"
+hints = [
+    "Define `class Channel(StrEnum)` with `WEB = 'web'`, `STORE = 'store'`, and `MOBILE_APP = 'mobile_app'`.",
+    "Strip and lowercase the input string, then pass it to `Channel(...)` so invalid values raise `ValueError`.",
+]
+
+[[exercises]]
+name = "consecutive_pairs"
+hints = [
+    "`itertools.pairwise(xs)` yields overlapping adjacent pairs `(x0, x1), (x1, x2), ...`.",
+    "Wrap it in `list(pairwise(xs))`. It automatically returns `[]` for 0 or 1 items.",
+]

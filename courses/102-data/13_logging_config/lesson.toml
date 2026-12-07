@@ -1,0 +1,44 @@
+id = "102.13"
+title = "Logging & configuration"
+minutes = 50
+summary = "Replace ad-hoc print() calls with structured logging and layered configuration that keeps secrets out of code."
+objectives = [
+    "Configure module-level loggers with levels, handlers, and formatters without duplicate output",
+    "Emit machine-readable JSON logs with a custom logging.Formatter",
+    "Load TOML configuration with tomllib and layer environment-variable overrides on top",
+    "Redact secrets like API keys and tokens before writing logs",
+]
+prerequisites = ["102.12"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = ["102/intermediate_sqlite_logging_demo.ipynb"]
+
+[[exercises]]
+name = "get_logger"
+hints = [
+    "Fetch the logger with `logging.getLogger(name)`, set its level, and only add a `StreamHandler` if `not logger.handlers`.",
+    "Set `logger.propagate = False` so messages don't double-print through the root logger.",
+]
+
+[[exercises]]
+name = "JsonFormatter"
+hints = [
+    "Subclass `logging.Formatter` and override `format(self, record)`.",
+    "Return `json.dumps({'level': record.levelname, 'logger': record.name, 'message': record.getMessage()})`.",
+]
+
+[[exercises]]
+name = "load_config"
+hints = [
+    "Parse `toml_text` with `tomllib.loads(toml_text)`.",
+    "For each key in the parsed config, if `key.upper()` is present in `env`, override the value (casting ints/floats/bools if needed, or keeping strings).",
+]
+
+[[exercises]]
+name = "redact"
+hints = [
+    "Use `re.sub` with a case-insensitive pattern matching `api_key`, `token`, `password`, or `secret` followed by `=` or `:` and a non-whitespace value.",
+    "Preserve the key name and separator using a capture group, e.g. `r'\\1***'`.",
+]

@@ -1,0 +1,15 @@
+id = "101.01"
+title = "What is Python?"
+minutes = 20
+summary = "What Python is, why teams choose it, how to run code, and your first three-line summary of Harbor Goods data."
+objectives = [
+    "Explain what a programming language does and why Python is popular",
+    "Choose between a script, a notebook, and the interactive REPL",
+    "Write comments and use print() to display output",
+    "Run a three-line Python summary on Harbor Goods orders",
+]
+prerequisites = ["000.04"]
+groups = ["core"]
+graded = false
+export = "html"
+legacy = ["101/StartHere.ipynb"]

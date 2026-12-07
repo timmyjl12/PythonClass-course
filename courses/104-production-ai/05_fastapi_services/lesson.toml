@@ -1,0 +1,23 @@
+id = "104.05"
+title = "FastAPI web services"
+minutes = 55
+summary = "Build and test typed JSON REST APIs with FastAPI, Pydantic models, query/path parameters, and TestClient."
+objectives = [
+    "Design REST endpoints with path parameters, query parameters, and JSON request bodies",
+    "Validate inputs and responses automatically with Pydantic models",
+    "Return proper HTTP status codes such as 404 Not Found with HTTPException",
+    "Test FastAPI routes in-process using TestClient without starting a server",
+]
+prerequisites = ["104.04"]
+groups = ["core", "web"]
+graded = true
+export = "html"
+legacy = ["102/WebDevelopment/Flask/app.py", "102/WebDevelopment/Flask/templates/post_data.html"]
+
+[[exercises]]
+name = "app"
+hints = [
+    "Load the tiny tables with `data.load('orders', size='tiny')` and `data.load('stores', size='tiny')`.",
+    "For `GET /orders/{order_id}`, look up the matching row and raise `HTTPException(status_code=404, detail='Order not found')` if missing.",
+    "For `GET /stores`, filter by `region` when provided; for `POST /quote`, sum `item.quantity * item.unit_price` and return `{'total': round(total, 2)}`.",
+]

@@ -1,0 +1,45 @@
+id = "104.11"
+title = "Capstone: Harbor Insights API"
+minutes = 75
+summary = "Combine pandas KPIs, an LLM summary, FastAPI, environment config, structured logging, Docker packaging, and TestClient tests into one production-ready service."
+objectives = [
+    "Compute filtered regional and monthly KPIs from Harbor Goods orders",
+    "Build a grounded prompt and call the LLM client to produce an executive summary",
+    "Expose /health and /insights endpoints with FastAPI and pydantic response models",
+    "Configure a service via environment variables and emit structured logs",
+    "Test every API route and error path offline using FastAPI TestClient",
+]
+prerequisites = ["104.10"]
+groups = ["core", "data", "web"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = []
+
+[[exercises]]
+name = "compute_kpis"
+hints = [
+    "Filter to status == 'completed', merge stores[['store_id', 'region']], and optionally filter by region and month (YYYY-MM).",
+    "Match region without regard to case but echo it as supplied. Use 'all' for omitted filters and round net_sales and avg_order to two decimals.",
+]
+
+[[exercises]]
+name = "build_prompt"
+hints = [
+    "Ask the model to 'Summarise' in two sentences using only the supplied facts.",
+    "Put the KPI dict as JSON on the last line, with the two money values formatted as two-decimal strings.",
+]
+
+[[exercises]]
+name = "health"
+hints = [
+    "Return status='ok', service from INSIGHTS_SERVICE_NAME (default 'harbor-insights'), and model from app.state.llm_client.name.",
+    "Register health as GET /health. It reports the provider name without calling chat.",
+]
+
+[[exercises]]
+name = "app"
+hints = [
+    "Validate month as YYYY-MM (01–12); return 422 for an invalid month and 404 if no completed orders match.",
+    "Compute KPIs on tiny Harbor data. Send build_prompt(kpis) to app.state.llm_client.chat and return exactly kpis, summary (the model text), and model (its name).",
+]

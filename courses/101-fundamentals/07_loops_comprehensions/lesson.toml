@@ -1,0 +1,64 @@
+id = "101.07"
+title = "Loops & comprehensions"
+minutes = 45
+summary = "Repeat work cleanly with for/while loops, enumerate and zip, comprehensions, generator expressions, and built-in aggregators."
+objectives = [
+    "Iterate over lists, strings, dicts, ranges, enumerate(), and zip()",
+    "Control loop flow with while, break, continue, loop else, and the walrus operator",
+    "Transform and filter data with list, dict, and set comprehensions and generator expressions",
+    "Summarise sequences with any, all, sum, min, and max using key=",
+]
+prerequisites = ["101.06"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = [
+    "101/Basics.ipynb#For Loop",
+    "101/Basics.ipynb#While Loop",
+    "101/Basics.ipynb#Comprehensions",
+    "101/Basics.ipynb#Zip",
+    "101/Basics.ipynb#Modern Iteration Patterns",
+    "101/Lists.ipynb#Looping",
+]
+
+[[exercises]]
+name = "running_totals"
+hints = [
+    "Keep a `total = 0.0` variable and an output list.",
+    "On each item, add it to `total` and append `round(total, 2)` to the list.",
+]
+
+[[exercises]]
+name = "first_order_over"
+hints = [
+    "Use `enumerate(totals)` to get both the index and the amount.",
+    "Return the first index where `amount > threshold`, or `None` if the loop finishes.",
+]
+
+[[exercises]]
+name = "pair_up"
+hints = [
+    "`zip(ids, names)` pairs corresponding elements together.",
+    "Pass `zip(ids, names)` directly to `dict(...)`.",
+]
+
+[[exercises]]
+name = "squares_of_evens"
+hints = [
+    "Use a list comprehension over `range(n)` with an `if x % 2 == 0` filter.",
+    "`[x * x for x in range(n) if x % 2 == 0]`",
+]
+
+[[exercises]]
+name = "fizzbuzz_sku"
+hints = [
+    "Loop `for i in range(1, n + 1):` and check divisibility by 15 before 3 or 5.",
+    "Return 'HG-VIP' for % 15 == 0, 'HG-KIT' for % 3 == 0, 'HG-OUT' for % 5 == 0, else f'HG-{i}'.",
+]
+
+[[exercises]]
+name = "chunk"
+hints = [
+    "Step through indices with `range(0, len(items), size)`.",
+    "Slice `items[i : i + size]` for each starting index `i`.",
+]

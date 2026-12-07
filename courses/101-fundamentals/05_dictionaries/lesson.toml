@@ -1,0 +1,50 @@
+id = "101.05"
+title = "Dictionaries"
+minutes = 45
+summary = "Map keys to values for fast lookups, nested records, counting, grouping, and clean dispatch tables."
+objectives = [
+    "Create, read, update, and delete entries in a dictionary",
+    "Look up missing keys safely with .get() and membership checks",
+    "Loop over keys and values with .items() and build dicts with comprehensions",
+    "Count, group, merge, and navigate nested Harbor Goods records",
+]
+prerequisites = ["101.04"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/Dictionaries.ipynb", "101/Basics.ipynb#Dictionaries"]
+
+[[exercises]]
+name = "count_by"
+hints = [
+    "Start with an empty dict `counts = {}` and loop over `values`.",
+    "Use `counts[v] = counts.get(v, 0) + 1` to add 1 to the running total for each value.",
+]
+
+[[exercises]]
+name = "group_orders_by_channel"
+hints = [
+    "Start with `groups: dict[str, list[str]] = {}` and read `row['channel']` and `row['order_id']`.",
+    "Use `groups.setdefault(channel, []).append(order_id)` (or check `if channel not in groups`).",
+]
+
+[[exercises]]
+name = "merge_prices"
+hints = [
+    "Python's `|` operator merges two dicts into a brand-new dict without changing either input.",
+    "Return `base | overrides` (or `{**base, **overrides}`).",
+]
+
+[[exercises]]
+name = "invert"
+hints = [
+    "Loop over `d.items()` and swap each `(key, value)` pair.",
+    "A dict comprehension makes this one line: `{v: k for k, v in d.items()}`.",
+]
+
+[[exercises]]
+name = "get_nested"
+hints = [
+    "Start with `current = d` and walk through each key in `path`.",
+    "At each step, if `not isinstance(current, dict)` or `key not in current`, return `default`.",
+]

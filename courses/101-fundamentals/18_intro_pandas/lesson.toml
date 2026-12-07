@@ -1,0 +1,52 @@
+id = "101.18"
+title = "Intro to pandas"
+minutes = 60
+summary = "Load, inspect, filter, transform, group, and join tabular data with pandas DataFrames and Series."
+objectives = [
+    "Explain the difference between a pandas Series and a DataFrame",
+    "Inspect a DataFrame with head, shape, dtypes, and describe",
+    "Select rows and columns with indexing, .loc, .iloc, and boolean masks",
+    "Add derived columns without mutating the original DataFrame",
+    "Summarise and combine tables with value_counts, groupby, and merge",
+    "Handle missing values and export results to CSV",
+]
+prerequisites = ["101.17"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+legacy = ["101/Pandas/Pandas Examples.ipynb", "101/Pandas/PANDAS_README.md"]
+
+[[exercises]]
+name = "completed_orders"
+hints = [
+    "Filter with a boolean mask: `orders[orders['status'] == 'completed']`.",
+    "Return `.copy()` so callers can modify the result safely without SettingWithCopyWarning.",
+]
+
+[[exercises]]
+name = "add_month_column"
+hints = [
+    "Use `orders.copy()` or `orders.assign(month=...)` so you do not mutate the input DataFrame.",
+    "Convert `order_date` with `pd.to_datetime(orders['order_date']).dt.strftime('%Y-%m')`.",
+]
+
+[[exercises]]
+name = "top_customers"
+hints = [
+    "Drop rows where `customer_id` is missing, then group by `customer_id` and sum `net_sales`.",
+    "Use `.sort_values(ascending=False).head(n)` and return a DataFrame or Series as specified in the docstring.",
+]
+
+[[exercises]]
+name = "orders_with_region"
+hints = [
+    "Use `orders.merge(stores[['store_id', 'region']], on='store_id', how='left')`.",
+    "Selecting only `['store_id', 'region']` from `stores` avoids bringing in extra columns.",
+]
+
+[[exercises]]
+name = "channel_share"
+hints = [
+    "Use `orders['channel'].value_counts(normalize=True) * 100`.",
+    "Chain `.round(1)` to return percentages rounded to 1 decimal place.",
+]

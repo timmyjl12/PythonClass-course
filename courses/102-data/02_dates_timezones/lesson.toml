@@ -1,0 +1,52 @@
+id = "102.02"
+title = "Dates, time zones & calendars"
+minutes = 60
+summary = "Work cleanly with timestamps, time zones via zoneinfo, business days, fiscal years, and retail holidays."
+objectives = [
+    "Parse and extract components from dates using pd.to_datetime and the .dt accessor",
+    "Convert UTC timestamps to local store time zones with zoneinfo while avoiding DST pitfalls",
+    "Generate date ranges and count business days",
+    "Compute fiscal years, ISO week labels, and retail holidays such as Black Friday",
+    "Calculate customer tenure and ages accurately",
+]
+prerequisites = ["102.01"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = ["102/Pandas/dates.ipynb", "102/Pandas/Pandas_datetime.ipynb"]
+
+[[exercises]]
+name = "black_friday"
+hints = [
+    "Thanksgiving is the fourth Thursday of November; Black Friday is the day after.",
+    "Find Nov 1's weekday (Monday=0 .. Sunday=6), advance to the first Thursday, add 3 weeks, then add 1 day."
+]
+
+[[exercises]]
+name = "fiscal_year"
+hints = [
+    "If the date's month is >= start_month, it belongs to the next fiscal year (year + 1) when start_month > 1.",
+    "Return `d.year + 1 if (start_month > 1 and d.month >= start_month) else d.year`."
+]
+
+[[exercises]]
+name = "to_store_local"
+hints = [
+    "Look up the IANA time zone name from `STATE_TZ[state]` and wrap it in `ZoneInfo(...)`.",
+    "Convert with `ts_utc.astimezone(ZoneInfo(STATE_TZ[state]))` (or `.tz_convert(...)` for a tz-aware `pd.Timestamp`)."
+]
+
+[[exercises]]
+name = "business_days_between"
+hints = [
+    "Use `len(pd.bdate_range(a, b))` or `np.busday_count` — check the docstring for whether endpoints are inclusive.",
+    "`int(len(pd.bdate_range(start=a, end=b)))` counts Mon-Fri days inclusive of both endpoints (returns 0 if a > b)."
+]
+
+[[exercises]]
+name = "iso_week_label"
+hints = [
+    "`date.isocalendar()` returns `(iso_year, iso_week, iso_weekday)`.",
+    "Format with `f'{iso.year}-W{iso.week:02d}'` using `d.isocalendar()`."
+]

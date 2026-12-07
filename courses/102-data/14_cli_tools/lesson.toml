@@ -1,0 +1,37 @@
+id = "102.14"
+title = "Command-line tools"
+minutes = 50
+summary = "Turn Python scripts into clean, testable command-line tools with argparse, Typer, Rich, and proper exit codes."
+objectives = [
+    "Parse command-line arguments with sys.argv and argparse",
+    "Build subcommands, typed options, and help text with Typer",
+    "Test CLI commands offline using typer.testing.CliRunner",
+    "Package a CLI as a pyproject.toml entry point with standard exit codes",
+]
+prerequisites = ["102.13"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = []
+
+[[exercises]]
+name = "app"
+hints = [
+    "Add a `@app.command()` function `summary(channel: str | None = typer.Option(None, '--channel'))` that loads `data.load('orders')`.",
+    "Filter to `status == 'completed'` (and `channel == channel` if provided), sum `net_sales`, and print it with `typer.echo(f'{total:,.2f}')`.",
+]
+
+[[exercises]]
+name = "parse_args"
+hints = [
+    "Create an `argparse.ArgumentParser()`, add `--channel` (default None) and `--limit` (type=int, default=10).",
+    "Return `parser.parse_args(argv)` so the function works without touching `sys.argv`.",
+]
+
+[[exercises]]
+name = "exit_code_for"
+hints = [
+    "In Unix and Windows shells, 0 means success and non-zero means failure.",
+    "Return `0` when `errors == 0`, otherwise return `1` (raising `ValueError` if `errors < 0`).",
+]

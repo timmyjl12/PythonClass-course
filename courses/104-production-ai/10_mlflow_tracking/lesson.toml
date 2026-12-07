@@ -1,0 +1,37 @@
+id = "104.10"
+title = "MLflow tracking & GenAI evaluation"
+minutes = 55
+summary = "Track experiments, parameters, metrics, and artifacts in MLflow, compare forecasting runs, and evaluate LLM answers systematically."
+objectives = [
+    "Organise experiments and log parameters, metrics, and artifacts to a local MLflow tracking store",
+    "Compare runs programmatically to pick the best model by a target metric",
+    "Log scikit-learn models alongside their evaluation scores",
+    "Evaluate GenAI outputs with deterministic exact-match and contains scorers",
+]
+prerequisites = ["104.09"]
+groups = ["core", "data", "ai"]
+graded = true
+export = "html"
+max_seconds = 240
+legacy = []
+
+[[exercises]]
+name = "log_run"
+hints = [
+    "Call mlflow.set_tracking_uri(tracking_uri) and mlflow.set_experiment(experiment) before starting a run.",
+    "Inside `with mlflow.start_run() as run:`, call `mlflow.log_params(params)` and `mlflow.log_metrics(metrics)` and return `run.info.run_id`.",
+]
+
+[[exercises]]
+name = "best_run"
+hints = [
+    "Use `mlflow.search_runs(experiment_names=[experiment], order_by=[f'metrics.{metric} ASC'])` (or sort in Python).",
+    "Return a dict with keys 'run_id', 'metric', and 'params' for the run with the lowest value of `metric`. Raise ValueError if no runs exist.",
+]
+
+[[exercises]]
+name = "eval_answers"
+hints = [
+    "Compare each (pred, ref) pair case-insensitively after stripping whitespace.",
+    "Return {'exact_match': ..., 'contains': ..., 'n': len(preds)} with rates rounded to 4 decimal places.",
+]

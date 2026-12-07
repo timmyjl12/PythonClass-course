@@ -1,0 +1,45 @@
+id = "102.05"
+title = "SQL with SQLite & DuckDB"
+minutes = 60
+summary = "Query Harbor Goods tables with SQLite and DuckDB using parameterised queries, CTEs, window functions, and Parquet files."
+objectives = [
+    "Write analytical SQL queries with JOIN, GROUP BY, CTEs, and window functions",
+    "Prevent SQL injection by using parameterised sqlite3 queries",
+    "Load SQL query results into pandas with pd.read_sql_query",
+    "Query Parquet files and pandas DataFrames directly with DuckDB",
+    "Log SQL queries cleanly and choose between SQLite and DuckDB",
+]
+prerequisites = ["102.04"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = ["101/Databases.ipynb", "101/DATABASES_README.md", "102/intermediate_sqlite_logging_demo.ipynb"]
+
+[[exercises]]
+name = "top_regions_sql"
+hints = [
+    "Join `orders` to `stores` on `store_id`, filter `status = 'completed'`, and `GROUP BY s.region`.",
+    "Select `s.region, ROUND(SUM(o.net_sales), 2) AS net_sales` ordered by `net_sales DESC`.",
+]
+
+[[exercises]]
+name = "orders_for_customer"
+hints = [
+    "Use a `?` placeholder in SQL and pass `params=(customer_id,)` to `pd.read_sql_query` or `con.execute`.",
+    "`pd.read_sql_query('SELECT * FROM orders WHERE customer_id = ? ORDER BY order_date, order_id', con, params=(customer_id,))`",
+]
+
+[[exercises]]
+name = "monthly_sales_duckdb"
+hints = [
+    "DuckDB can read a Parquet file directly inside SQL: `FROM read_parquet(?)` (or `duckdb.read_parquet(str(parquet_path))`).",
+    "Filter `status = 'completed'`, group by `strftime(CAST(order_date AS DATE), '%Y-%m') AS month`, and return `.df()` ordered by `month`.",
+]
+
+[[exercises]]
+name = "rank_products_sql"
+hints = [
+    "Use a CTE to sum `net_amount` per `product_id` (joined to `products` for `category` and `product_name`).",
+    "Apply `RANK() OVER (PARTITION BY category ORDER BY total_sales DESC) AS sales_rank` in the outer SELECT.",
+]

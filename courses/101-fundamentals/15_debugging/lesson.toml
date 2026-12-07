@@ -1,0 +1,44 @@
+id = "101.15"
+title = "Debugging"
+minutes = 35
+summary = "Find and fix bugs systematically using f-string prints, logging, tracebacks, assertions, and the debugger."
+objectives = [
+    "Follow a four-step debugging loop: reproduce, isolate, hypothesise, test",
+    "Inspect values quickly with f-string `=` prints and the logging module",
+    "Read tracebacks and use assertions to catch bad assumptions early",
+    "Use pdb commands and the VS Code debugger to step through code",
+    "Diagnose and fix common logic bugs in Python functions",
+]
+prerequisites = ["101.14"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "average"
+hints = [
+    "Check the denominator: `len(xs) - 1` is off by one.",
+    "Return `0.0` for an empty sequence, otherwise `sum(xs) / len(xs)`.",
+]
+
+[[exercises]]
+name = "dedupe_keep_order"
+hints = [
+    "A set removes duplicates, but it does not preserve the original order.",
+    "Track seen items in a `set` while appending unseen items to a result `list`.",
+]
+
+[[exercises]]
+name = "days_between"
+hints = [
+    "Subtracting two `date` objects gives a `timedelta`. What attribute holds the total days?",
+    "Use `abs((d2 - d1).days)` instead of `.seconds`.",
+]
+
+[[exercises]]
+name = "percent_change"
+hints = [
+    "Percent change is relative to the starting value (`old`), not `new`.",
+    "Compute `(new - old) / old * 100`. Raise `ValueError` if `old == 0`.",
+]

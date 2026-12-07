@@ -1,0 +1,46 @@
+id = "103.09"
+title = "Unity Catalog & data governance"
+minutes = 45
+summary = "Organise tables and files with Unity Catalog's three-level namespace, managed vs external tables, grants, lineage, and Volumes."
+objectives = [
+    "Construct and parse Unity Catalog three-part names (catalog.schema.table)",
+    "Distinguish managed tables, external tables, and Unity Catalog Volumes",
+    "Write SQL GRANT statements for least-privilege access control",
+    "Create and inspect databases and tables in the local Spark catalog",
+    "Explain how automated lineage tracks Bronze, Silver and Gold dependencies",
+]
+prerequisites = ["103.08"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = []
+
+[[exercises]]
+name = "three_part_name"
+hints = [
+    "Strip whitespace and lowercase each part, then check that it matches ^[a-z0-9_]+$.",
+    "Raise ValueError if any part is empty or contains invalid characters; otherwise return f'{catalog}.{schema}.{table}'.",
+]
+
+[[exercises]]
+name = "parse_three_part_name"
+hints = [
+    "Split full_name on '.' and check that len(parts) == 3 and every part is non-empty after stripping.",
+    "Raise ValueError otherwise, and return (parts[0], parts[1], parts[2]).",
+]
+
+[[exercises]]
+name = "build_grant_sql"
+hints = [
+    "Validate that privilege, securable_type, securable_name, and principal are all non-empty after stripping.",
+    "Format as: f'GRANT {privilege.strip().upper()} ON {securable_type.strip().upper()} {securable_name.strip()} TO `{principal.strip()}`;'",
+]
+
+[[exercises]]
+name = "volume_path"
+hints = [
+    "Start with f'/Volumes/{catalog}/{schema}/{volume}' after checking all three are non-empty.",
+    "For each extra part, strip leading/trailing '/' and append non-empty segments with '/'.",
+]

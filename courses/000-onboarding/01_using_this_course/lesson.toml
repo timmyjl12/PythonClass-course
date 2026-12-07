@@ -1,0 +1,15 @@
+id = "000.01"
+title = "Using this course"
+minutes = 15
+summary = "How lessons, exercises, checks and hints fit together, and how to get around a marimo notebook."
+objectives = [
+    "Use the `course` command to find, start, check and complete lessons",
+    "Run and change cells in a reactive marimo notebook",
+    "Describe the Harbor Goods dataset used throughout the course",
+    "Choose between marimo, Jupyter and the website for reading lessons",
+]
+prerequisites = []
+groups = ["core"]
+graded = false
+export = "html"
+legacy = ["101/StartHere.ipynb", "101/Jupyter.ipynb", "101/TableOfContents.ipynb", "TableOfContents.ipynb", "102/StartHere102.ipynb", "102/TableOfContents.ipynb"]

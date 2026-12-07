@@ -1,0 +1,46 @@
+id = "103.04"
+title = "Delta Lake"
+minutes = 60
+summary = "Store Spark tables with ACID transactions, MERGE upserts, time travel, and schema evolution using Delta Lake."
+objectives = [
+    "Write and read Delta Lake tables and inspect the _delta_log directory",
+    "Upsert new and updated rows with DeltaTable.merge()",
+    "Query historical table versions using time travel (versionAsOf)",
+    "Evolve a table schema safely with mergeSchema",
+    "Explain how OPTIMIZE, ZORDER, and VACUUM maintain Delta tables in production",
+]
+prerequisites = ["103.03"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = ["103/notebooks/04_delta_and_optimize.py"]
+
+[[exercises]]
+name = "write_and_read_delta"
+hints = [
+    "Use `df.write.format('delta').mode('overwrite').save(path)` then `spark.read.format('delta').load(path)`.",
+    "Make sure `path` is converted to `str(path)` if a `Path` object is passed.",
+]
+
+[[exercises]]
+name = "upsert_delta"
+hints = [
+    "Open the target table with `DeltaTable.forPath(spark, str(target_path))`.",
+    "Chain `.alias('t').merge(updates_df.alias('s'), f't.{key_col} = s.{key_col}').whenMatchedUpdateAll().whenNotMatchedInsertAll().execute()`, then read back `spark.read.format('delta').load(str(target_path))`.",
+]
+
+[[exercises]]
+name = "read_version"
+hints = [
+    "Pass `.option('versionAsOf', version)` to `spark.read.format('delta')`.",
+    "`return spark.read.format('delta').option('versionAsOf', version).load(str(path))`",
+]
+
+[[exercises]]
+name = "append_with_new_column"
+hints = [
+    "Write in `'append'` mode with `.option('mergeSchema', 'true')`.",
+    "Then read the table back with `spark.read.format('delta').load(str(path))`.",
+]

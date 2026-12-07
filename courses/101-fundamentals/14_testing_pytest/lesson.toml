@@ -1,0 +1,44 @@
+id = "101.14"
+title = "Testing with pytest"
+minutes = 45
+summary = "Turn expectations into repeatable tests, read failing output, and fix a small bug with test-driven development."
+objectives = [
+    "Write a test with arrange, act, and assert",
+    "Use pytest.raises and pytest.approx to check special cases",
+    "Run the same test with multiple inputs using parametrize",
+    "Use the tmp_path fixture for safe file tests",
+    "Read a pytest summary and explain how the course grader uses pytest",
+]
+prerequisites = ["101.13"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "is_valid_sku"
+hints = [
+    "A regex (text pattern) can describe the required letters and digits, or you can split the string into three parts.",
+    "`re.fullmatch(r'HG-[A-Z]{3}-[0-9]{5}', s)` returns a match only if the whole text fits. Convert the result to a bool.",
+]
+
+[[exercises]]
+name = "apply_promo"
+hints = [
+    "Look up the code with `promos.get(code, 0.0)`. A missing code means no discount.",
+    "Subtract that fraction from 1, multiply by `total`, and round to two decimal places.",
+]
+
+[[exercises]]
+name = "test_cases_for_is_even"
+hints = [
+    "Each pair is one test case: an input integer and the expected boolean result.",
+    "Try `(-2, True)`, `(0, True)`, and `(3, False)` to cover a negative, zero, and an odd number.",
+]
+
+[[exercises]]
+name = "count_failures"
+hints = [
+    "Find a whole word `failed` with a count just before it, not `xfailed` or `passed`.",
+    'Try `re.search(r"\b([0-9]+) failed\b", line)`. Convert the first captured group to an integer, or return 0 if there is no match.',
+]

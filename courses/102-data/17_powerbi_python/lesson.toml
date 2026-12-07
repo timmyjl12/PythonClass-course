@@ -1,0 +1,44 @@
+id = "102.17"
+title = "Power BI with Python"
+minutes = 60
+summary = "Shape Harbor Goods data into a Power BI-ready star schema, build a date table, and understand Python visuals and DAX equivalents."
+objectives = [
+    "Identify where Python fits in a Power BI workflow (data prep, script source, Python visuals, semantic link)",
+    "Build a complete date dimension table with calendar and fiscal columns",
+    "Shape transactional tables into a star schema (fact_sales, dim_product, dim_store, dim_date) and export to Parquet/CSV",
+    "Translate common DAX calculations into their pandas equivalents",
+    "Respect Power BI Python visual constraints (dataset DataFrame, matplotlib, row limits)",
+]
+prerequisites = ["102.16"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+legacy = ["102/PowerBI/PowerBI.ipynb", "102/PowerBI/PowerBI 102 PBIX File.pbix"]
+
+[[exercises]]
+name = "build_date_table"
+hints = [
+    "Start with `pd.date_range(start, end, freq='D')` to get every calendar day.",
+    "Use `.dt` accessors: `year`, `month`, `month_name()`, `quarter`, `isocalendar().week.astype(int)`, `dayofweek >= 5` for `is_weekend`, and `year + (month >= 7).astype(int)` (or `np.where(month >= 7, year + 1, year)`) for a July-start `fiscal_year`.",
+]
+
+[[exercises]]
+name = "fact_sales"
+hints = [
+    "Filter `orders` to `status == 'completed'`, then merge with `items` on `order_id`.",
+    "Select `['order_id', 'line_no', 'order_date', 'store_id', 'customer_id', 'product_id', 'channel', 'quantity', 'unit_price', 'discount_pct', 'net_amount']` and reset the index.",
+]
+
+[[exercises]]
+name = "dim_product"
+hints = [
+    "Deduplicate on `product_id`, sort by `product_id`, and add a 1-based integer surrogate key `product_key`.",
+    "Keep `['product_key', 'product_id', 'sku', 'product_name', 'category', 'subcategory', 'brand', 'unit_cost', 'list_price']` with `product_key = range(1, len(df) + 1)`.",
+]
+
+[[exercises]]
+name = "export_star"
+hints = [
+    "Ensure `folder` exists with `Path(folder).mkdir(parents=True, exist_ok=True)`.",
+    "Loop over `tables.items()`, write `Path(folder) / f'{name}.parquet'` via `df.to_parquet(path, index=False)`, and return a dict mapping each table name to its written `Path`.",
+]

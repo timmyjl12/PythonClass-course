@@ -1,0 +1,48 @@
+id = "102.09"
+title = "Statistics & regression"
+minutes = 60
+summary = "Summarize distributions, test whether differences are real or noise, and fit linear regression models with scikit-learn."
+objectives = [
+    "Summarize numeric distributions with mean, median, standard deviation, and quantiles",
+    "Measure correlation and distinguish it from causation",
+    "Test group differences using t-tests and permutation tests",
+    "Fit and evaluate a linear regression model with train/test split, MAE, R-squared, and residual plots",
+]
+prerequisites = ["102.08"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = [
+    "102/Pandas/Data Analysis.ipynb",
+    "102/Pandas/Pandas_complete_example_1.ipynb#Regression",
+    "102/CapstoneProject/Capstone Project 2.ipynb#Linear Regression",
+]
+
+[[exercises]]
+name = "summary_stats"
+hints = [
+    "Drop missing values with s.dropna() before computing statistics.",
+    "Return a dict with keys 'count', 'mean', 'median', 'std', 'min', 'max' using float(...) and int(...).",
+]
+
+[[exercises]]
+name = "correlation"
+hints = [
+    "Use pandas Series.corr(): df[a].corr(df[b]).",
+    "Convert the result to a Python float and round to 4 decimal places.",
+]
+
+[[exercises]]
+name = "permutation_test"
+hints = [
+    "Create a seeded RNG with np.random.default_rng(seed) and combine a and b into one array.",
+    "Shuffle the combined array n times, split at len(a), and compute the fraction of shuffles where abs(diff) >= abs(observed_diff).",
+]
+
+[[exercises]]
+name = "fit_order_model"
+hints = [
+    "One-hot encode channel with pd.get_dummies(df[['item_count', 'channel']], columns=['channel'], drop_first=False).",
+    "Split with train_test_split(..., test_size=0.2, random_state=42), fit LinearRegression(), and return (model, mean_absolute_error(y_test, preds)).",
+]

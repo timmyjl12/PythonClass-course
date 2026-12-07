@@ -1,0 +1,44 @@
+id = "101.13"
+title = "Type hints"
+minutes = 35
+summary = "Describe what your functions accept and return, and learn when you still need to validate data at runtime."
+objectives = [
+    "Annotate collections, optional values, and functions",
+    "Describe dictionary records with TypedDict and valid choices with Literal",
+    "Use Protocol to describe the behavior a function needs",
+    "Write a generic function and a type alias with Python 3.12 syntax",
+    "Inspect type hints and distinguish static checking from runtime validation",
+]
+prerequisites = ["101.12"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/ModernPython_3_12.md", "101/modern_python_examples.ipynb"]
+
+[[exercises]]
+name = "first"
+hints = [
+    "The first element is at index zero. What happens if the list is empty?",
+    "Return `xs[0] if xs else None`. The type parameter `T` keeps the input and output element types linked.",
+]
+
+[[exercises]]
+name = "to_order_row"
+hints = [
+    "Read both keys with `.get()` so a missing key fails the same validation as a wrong type.",
+    "Check `isinstance(order_id, str)` and `type(item_count) is int` (booleans aren't counts). Return only the two required keys.",
+]
+
+[[exercises]]
+name = "hint_names"
+hints = [
+    "`typing.get_type_hints(func)` returns a dictionary, including `return` when annotated.",
+    "Use `hint.__name__` if `isinstance(hint, type)`, otherwise use `str(hint)` so you keep details such as `[int]`.",
+]
+
+[[exercises]]
+name = "total_area"
+hints = [
+    "You only need to know that every object has an `area()` method.",
+    "Add `shape.area()` for each shape with `sum((...), 0.0)`, so even an empty input gives `0.0`.",
+]

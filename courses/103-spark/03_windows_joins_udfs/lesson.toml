@@ -1,0 +1,44 @@
+id = "103.03"
+title = "Windows, joins & UDFs"
+minutes = 55
+summary = "Rank rows and compute running totals with window functions, speed up joins with broadcast hints, and know when to avoid Python UDFs."
+objectives = [
+    "Rank rows, compute running totals, and compare adjacent rows with PySpark Window functions",
+    "Choose the right join type and speed up small-table joins with F.broadcast()",
+    "Compare built-in Spark functions, pandas_udf, and regular Python UDFs",
+]
+prerequisites = ["103.02"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = ["103/notebooks/03_windows_joins_udfs.py"]
+
+[[exercises]]
+name = "top_n_per_group"
+hints = [
+    "Define `w = Window.partitionBy(group_col).orderBy(F.desc(order_col))` and add `F.row_number().over(w).alias('rank')`.",
+    "Filter with `.filter(F.col('rank') <= n)` and return the DataFrame.",
+]
+
+[[exercises]]
+name = "running_total"
+hints = [
+    "Use `Window.partitionBy(partition_col).orderBy(order_col).rowsBetween(Window.unboundedPreceding, Window.currentRow)`.",
+    "Add `F.sum(value_col).over(w).alias('running_total')`.",
+]
+
+[[exercises]]
+name = "broadcast_enrich"
+hints = [
+    "Select only `store_id` and `region` from `stores_df` and wrap it in `F.broadcast(...)`.",
+    "`orders_df.join(F.broadcast(stores_df.select('store_id', 'region')), on='store_id', how='left')`",
+]
+
+[[exercises]]
+name = "normalize_sales_builtin"
+hints = [
+    "Compute the population mean and stddev using `df.agg(F.mean(col_name), F.stddev_pop(col_name)).first()`.",
+    "If `std` is None or `0`, use `F.lit(0.0)`; otherwise `(F.col(col_name) - F.lit(mean)) / F.lit(std)`.",
+]

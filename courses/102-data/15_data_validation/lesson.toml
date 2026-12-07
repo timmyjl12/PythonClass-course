@@ -1,0 +1,44 @@
+id = "102.15"
+title = "Data validation"
+minutes = 55
+summary = "Catch bad records at system boundaries using Pydantic v2 models for row data and Pandera schemas for DataFrames."
+objectives = [
+    "Define Pydantic v2 models with Literal types and field validators",
+    "Partition incoming records into valid objects and structured error reports",
+    "Validate pandas DataFrames with Pandera schemas, coercion, and lazy validation",
+    "Extract failure cases from raw extracts to enforce data contracts between teams",
+]
+prerequisites = ["102.14"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = []
+
+[[exercises]]
+name = "OrderIn"
+hints = [
+    "Subclass `pydantic.BaseModel` with `order_id: str`, `channel: Literal['store', 'web', 'mobile_app']`, and `net_sales: float`.",
+    "Enforce `net_sales > 0` using `Field(gt=0)` or a `@field_validator('net_sales')` that raises `ValueError` when `v <= 0`.",
+]
+
+[[exercises]]
+name = "validate_rows"
+hints = [
+    "Loop over `rows` with `enumerate(rows)` and call `OrderIn.model_validate(row)` inside `try / except ValidationError`.",
+    "Append valid `OrderIn` instances to `valid`, and `(index, err.errors())` or `{'index': i, 'errors': err.errors()}` — match the docstring!",
+]
+
+[[exercises]]
+name = "orders_schema"
+hints = [
+    "Return a `pa.DataFrameSchema` checking `order_id` (str, nullable=False), `channel` (isin `['store', 'web', 'mobile_app']`), and `net_sales` (float, `pa.Check.gt(0)`, `coerce=True`).",
+    "Use `import pandera.pandas as pa` and set `strict=False` so extra columns in Harbor orders are allowed.",
+]
+
+[[exercises]]
+name = "failure_cases"
+hints = [
+    "Call `orders_schema().validate(df, lazy=True)` inside `try / except pa.errors.SchemaErrors as err`.",
+    "Return `err.failure_cases` on failure, or an empty `pd.DataFrame` when validation succeeds.",
+]

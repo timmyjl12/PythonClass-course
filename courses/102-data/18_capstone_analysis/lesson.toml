@@ -1,0 +1,52 @@
+id = "102.18"
+title = "Capstone: end-to-end retail analysis"
+minutes = 90
+summary = "Answer a real executive question end to end: clean raw data, validate, compare against targets, chart, forecast, and ship a report."
+objectives = [
+    "Clean raw retail order exports into an analysis-ready table",
+    "Compare actual monthly sales against regional targets and quantify gaps",
+    "Reconcile the quarterly target gap by month and describe category sales changes separately",
+    "Build a linear trend forecast for the next quarter and compare it with a seasonal extension",
+    "Produce a reproducible Markdown brief and Excel deliverable",
+]
+prerequisites = ["102.17"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 240
+legacy = ["102/CapstoneProject/Capstone Project 2.ipynb"]
+
+[[exercises]]
+name = "load_and_clean"
+hints = [
+    "Drop exact duplicates, parse order_date with format='mixed', strip '$' and ',' from order_total, and keep status == 'completed'.",
+    "After drop_duplicates(), also drop_duplicates(subset='order_id'); then pd.to_datetime(df['order_date'], format='mixed') and df['order_total'].astype(str).str.replace(r'[$,]', '', regex=True).astype(float). Work on a .copy().",
+]
+
+[[exercises]]
+name = "actual_vs_target"
+hints = [
+    "Join orders to stores[['store_id', 'region']], truncate order_date to month start, and sum net_sales by month and region.",
+    "Left-merge targets with the grouped actuals on ['month', 'region'], rename net_sales to actual and target_net_sales to target, fill missing actual with 0.0, then compute variance and attainment_pct.",
+]
+
+[[exercises]]
+name = "region_gap"
+hints = [
+    "Filter avt by region and pd.Timestamp(start) <= month <= pd.Timestamp(end); months is len() of what remains.",
+    "Sum actual and target, compute variance = actual - target, and attainment_pct = round(actual / target * 100, 1) if target > 0 else 0.0.",
+]
+
+[[exercises]]
+name = "quarter_forecast"
+hints = [
+    "A straight line through the history: x = 0..n-1, y = the values. numpy.polyfit(x, y, 1) returns (slope, intercept).",
+    "Predict at x = n..n+periods-1, np.clip(..., 0, None).round(2), index pd.date_range(last + pd.offsets.MonthBegin(1), periods=periods, freq='MS'), name='forecast'.",
+]
+
+[[exercises]]
+name = "write_findings"
+hints = [
+    "Build a markdown string: a '# Findings: <region>' heading, the four numbers formatted like f'{x:,.2f}', then one '- YYYY-MM: value' line per forecast month.",
+    "Use Path(path).write_text(md, encoding='utf-8') and return Path(path).",
+]

@@ -1,0 +1,44 @@
+id = "102.12"
+title = "Async programming"
+minutes = 55
+summary = "Run slow I/O tasks concurrently with async/await, TaskGroup, semaphores, and timeouts."
+objectives = [
+    "Distinguish concurrency from parallelism and decide when async helps",
+    "Write async functions and run them concurrently with gather, TaskGroup, and as_completed",
+    "Cap concurrency with asyncio.Semaphore and bound wait times with asyncio.timeout",
+    "Call HTTP APIs asynchronously using httpx.AsyncClient with MockTransport",
+]
+prerequisites = ["102.11"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = ["102/intermediate_asyncio_demo.ipynb", "102/intermediate_asyncio_demo.py"]
+
+[[exercises]]
+name = "fetch_all"
+hints = [
+    "Call `fetch(item_id)` for each id to build a list of coroutines, then await them together.",
+    "`return list(await asyncio.gather(*(fetch(i) for i in ids)))` preserves input order.",
+]
+
+[[exercises]]
+name = "limited_gather"
+hints = [
+    "Create an `asyncio.Semaphore(limit)` and wrap each coroutine in an inner `async def` that acquires it.",
+    "Inside `async def _run(coro): async with sem: return await coro`, then `return list(await asyncio.gather(*(_run(c) for c in coros)))`.",
+]
+
+[[exercises]]
+name = "first_completed"
+hints = [
+    "Wrap each coroutine in `asyncio.create_task`, then use `asyncio.wait(..., return_when=asyncio.FIRST_COMPLETED)` or `asyncio.as_completed`.",
+    "Cancel any pending tasks before returning the first finished task's result so nothing leaks.",
+]
+
+[[exercises]]
+name = "with_timeout"
+hints = [
+    "Use `async with asyncio.timeout(seconds): return await coro` inside a `try` block.",
+    "Catch `TimeoutError` and return `default`.",
+]

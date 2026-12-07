@@ -1,0 +1,45 @@
+id = "103.02"
+title = "DataFrames vs Spark SQL & schemas"
+minutes = 45
+summary = "Write the same query with the DataFrame API, Spark SQL, and pandas, and enforce explicit StructType schemas on read."
+objectives = [
+    "Express the same aggregation in the PySpark DataFrame API, Spark SQL, and pandas",
+    "Verify that Catalyst compiles DataFrame and SQL queries to the same physical plan",
+    "Define explicit StructType schemas instead of relying on schema inference",
+    "Handle malformed CSV rows with read modes such as PERMISSIVE and DROPMALFORMED",
+]
+prerequisites = ["103.01"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = ["103/notebooks/02_dataframes_and_sql.py"]
+
+[[exercises]]
+name = "channel_summary_df"
+hints = [
+    "Filter to `status == 'completed'`, then `.groupBy('channel').agg(...)`.",
+    "Use `F.count('*').alias('orders')` and `F.round(F.sum('net_sales'), 2).alias('net_sales')`, ordered by `net_sales` descending.",
+]
+
+[[exercises]]
+name = "channel_summary_sql"
+hints = [
+    "Register `orders_df` as a temp view with `orders_df.createOrReplaceTempView('orders')`.",
+    "In `spark.sql(...)`, select `channel, COUNT(*) AS orders, ROUND(SUM(net_sales), 2) AS net_sales` and filter with `WHERE status = 'completed'`. Group by channel and order by sales descending.",
+]
+
+[[exercises]]
+name = "build_order_schema"
+hints = [
+    "Import `StructType`, `StructField`, `StringType`, and `DoubleType` from `pyspark.sql.types`.",
+    "Pass `nullable=False` for `order_id` and `nullable=True` for the other three fields.",
+]
+
+[[exercises]]
+name = "read_csv_with_schema"
+hints = [
+    "Chain `.schema(schema)`, `.option('header', True)`, and `.option('mode', 'DROPMALFORMED')` on `spark.read`.",
+    "`return spark.read.schema(schema).option('header', True).option('mode', 'DROPMALFORMED').csv(str(path))`",
+]

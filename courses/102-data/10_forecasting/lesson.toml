@@ -1,0 +1,56 @@
+id = "102.10"
+title = "Forecasting"
+minutes = 70
+summary = "Forecast monthly retail sales with time-based splits, baselines, Holt-Winters, SARIMAX, lag-feature ML, and rolling-origin backtests."
+objectives = [
+    "Split time series chronologically without leaking future data",
+    "Build naive and seasonal-naive baselines and score them with MAE, MAPE, and sMAPE",
+    "Fit Holt-Winters ExponentialSmoothing and SARIMAX models in statsmodels",
+    "Engineer lag features for GradientBoostingRegressor and validate with rolling-origin backtesting",
+    "Produce a 2026 monthly sales forecast and explain why its heuristic band is not a prediction interval",
+]
+prerequisites = ["102.09"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 240
+legacy = [
+    "102/Forecasting/Forecasting.ipynb",
+    "102/Forecasting/build_forecasting_nb.py",
+    "102/CapstoneProject/Capstone Project 2.ipynb#Forecasting",
+]
+
+[[exercises]]
+name = "train_test_split_time"
+hints = [
+    "Never shuffle a time series. Slice the last `test_periods` rows for test and everything before for train.",
+    "Return `(s.iloc[:-test_periods], s.iloc[-test_periods:])` (raise ValueError if `test_periods <= 0` or `>= len(s)`).",
+]
+
+[[exercises]]
+name = "seasonal_naive"
+hints = [
+    "Take the last `season` values of `train` and repeat them to cover `horizon` steps.",
+    "Use `[train.iloc[-season + (i % season)] for i in range(horizon)]` and return a `pd.Series` of length `horizon`.",
+]
+
+[[exercises]]
+name = "mape"
+hints = [
+    "Convert both inputs to numpy float arrays and ignore positions where `actual == 0`.",
+    "Return `float(np.mean(np.abs((a - p) / a)) * 100)` rounded to 2 decimal places.",
+]
+
+[[exercises]]
+name = "make_lag_features"
+hints = [
+    "Start with `df = pd.DataFrame({'y': s})`, then for each `lag` in `lags` add `df[f'lag_{lag}'] = s.shift(lag)`.",
+    "Drop rows with NaN via `.dropna()` and return the DataFrame.",
+]
+
+[[exercises]]
+name = "holt_winters_forecast"
+hints = [
+    "Import `ExponentialSmoothing` from `statsmodels.tsa.holtwinters`.",
+    "Fit `ExponentialSmoothing(train, trend='add', seasonal='add', seasonal_periods=12).fit(optimized=True)` and return `.forecast(horizon)`.",
+]

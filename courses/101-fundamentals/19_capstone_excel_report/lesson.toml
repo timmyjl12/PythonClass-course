@@ -1,0 +1,52 @@
+id = "101.19"
+title = "Capstone: monthly sales report to Excel"
+minutes = 90
+summary = "Combine pandas and xlsxwriter to build a reusable, formatted multi-sheet Excel sales report with a native chart."
+objectives = [
+    "Break a reporting pipeline into small, testable functions",
+    "Compute executive KPIs, monthly trends, pivots, and top-product rankings",
+    "Write a multi-sheet Excel workbook with xlsxwriter formatting and freeze panes",
+    "Embed a native Excel line chart on the Sales by Month sheet",
+    "Verify a generated workbook programmatically with openpyxl",
+]
+prerequisites = ["101.18"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 180
+legacy = ["101/CapstoneProject/CapstoneProject-Pandas.ipynb"]
+
+[[exercises]]
+name = "kpis"
+hints = [
+    "Filter to completed orders for net_sales and aov; use all rows for total orders and cancel_rate.",
+    "Handle an empty DataFrame (or zero completed orders) without dividing by zero.",
+]
+
+[[exercises]]
+name = "sales_by_month"
+hints = [
+    "Filter to completed orders, create a YYYY-MM month column, and group by month.",
+    "Sort by month ascending and add a cumulative ytd_net_sales column within each calendar year.",
+]
+
+[[exercises]]
+name = "region_category_pivot"
+hints = [
+    "Filter orders to completed, then merge order_items with orders, stores, and products.",
+    "Use pivot_table(index='region', columns='category', values='net_amount', aggfunc='sum', fill_value=0.0).",
+]
+
+[[exercises]]
+name = "top_products"
+hints = [
+    "Join completed orders with order_items and products, then group by product_id and product_name.",
+    "Sum net_amount and quantity, sort by net_amount descending, and take .head(n).",
+]
+
+[[exercises]]
+name = "build_report"
+hints = [
+    "Use pd.ExcelWriter(out_path, engine='xlsxwriter') to write all four sheets.",
+    "Use workbook.add_chart({'type': 'line'}) and insert it on the 'Sales by Month' sheet, then return Path(out_path).",
+]

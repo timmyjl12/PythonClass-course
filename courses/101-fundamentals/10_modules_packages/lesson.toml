@@ -1,0 +1,44 @@
+id = "101.10"
+title = "Modules, imports & packages"
+minutes = 35
+summary = "Organise Python code across files, import from the standard library, and manage third-party packages with uv."
+objectives = [
+    "Import modules and specific names using import, from, and as",
+    "Distinguish standard-library modules from third-party packages",
+    "Create a reusable module guarded with if __name__ == '__main__'",
+    "Load a Python module dynamically from a file path with importlib",
+    "Explain how sys.path, pyproject.toml, and uv run keep dependencies tidy",
+]
+prerequisites = ["101.09"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "module_exists"
+hints = [
+    "Use `importlib.util.find_spec(name)` to locate a module without executing that module.",
+    "Return `importlib.util.find_spec(name) is not None`. Watch out for `ModuleNotFoundError` or `ValueError` on dotted/empty names.",
+]
+
+[[exercises]]
+name = "stdlib_or_thirdparty"
+hints = [
+    "`sys.stdlib_module_names` is a frozenset of top-level standard-library module names.",
+    "First return `'missing'` if `module_exists(name)` is false. If the part before the first `.` is in `sys.stdlib_module_names`, return `'stdlib'`; otherwise return `'third-party'`.",
+]
+
+[[exercises]]
+name = "public_names"
+hints = [
+    "`dir(module)` returns all attribute names on a module as a list of strings.",
+    "Filter out any name starting with `'_'` and return `sorted(...)`.",
+]
+
+[[exercises]]
+name = "load_module_from_path"
+hints = [
+    "Use `importlib.util.spec_from_file_location(name, path)` and `importlib.util.module_from_spec(spec)`.",
+    "Call `spec.loader.exec_module(mod)` before returning `mod`. Raise `FileNotFoundError` if the path does not exist.",
+]

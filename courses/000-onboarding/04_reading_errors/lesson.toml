@@ -1,0 +1,36 @@
+id = "000.04"
+title = "Reading errors & asking for help"
+minutes = 30
+summary = "Read Python tracebacks from the bottom up, recognise common exceptions, and ask clear questions when you get stuck."
+objectives = [
+    "Read a Python traceback from the bottom up to find the error type, message, and line number",
+    "Recognise common Python exceptions such as NameError, TypeError, KeyError, IndexError, and ValueError",
+    "Write a minimal reproducible example when searching for help or asking an AI assistant",
+    "Catch and inspect exceptions safely in Python",
+]
+prerequisites = ["000.03"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/Basics.ipynb#Errors / Exceptions"]
+
+[[exercises]]
+name = "exception_name"
+hints = [
+    "Wrap `func()` in a `try: ... except Exception as exc:` block.",
+    "Return `type(exc).__name__` in the `except` block, and `None` if no exception was raised.",
+]
+
+[[exercises]]
+name = "last_frame_line"
+hints = [
+    "Look for `re.findall(r'File \".*?\", line (\\d+)', traceback_text)` to find all frame line numbers.",
+    "Take the last match and convert it to an `int`. Raise `ValueError` if there are no matches.",
+]
+
+[[exercises]]
+name = "explain"
+hints = [
+    "Store the 6 error explanations in a dictionary keyed by the exact exception name (like `'NameError'`).",
+    "Index the dictionary directly with `EXPLANATIONS[error_name]` so unknown names raise `KeyError` automatically.",
+]

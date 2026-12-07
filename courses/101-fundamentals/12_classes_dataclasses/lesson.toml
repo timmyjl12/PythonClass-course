@@ -1,0 +1,55 @@
+id = "101.12"
+title = "Classes & dataclasses"
+minutes = 55
+summary = "Model domain objects like Product, LineItem, and Order using classes, properties, inheritance, and dataclasses."
+objectives = [
+    "Define classes with __init__, methods, __repr__, and __eq__",
+    "Validate and compute attributes with @property and __post_init__",
+    "Build alternative constructors with @classmethod and helpers with @staticmethod",
+    "Use inheritance, super(), typing.override, and composition appropriately",
+    "Write concise data models with @dataclass(slots=True) and field(default_factory=...)",
+]
+prerequisites = ["101.11"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = [
+    "101/Classes.ipynb",
+    "101/Classes.ipynb.backup",
+    "101/modern_python_examples.ipynb#Dataclasses/@override",
+]
+
+[[exercises]]
+name = "Product"
+hints = [
+    "Decorate `Product` with `@dataclass(slots=True)` and fields `product_id: str`, `name: str`, `price: float`.",
+    "In `__post_init__(self)`, raise `ValueError` unless `self.price > 0` (this also rejects NaN)."
+]
+
+[[exercises]]
+name = "LineItem"
+hints = [
+    "A line item holds a `Product` and a `quantity`. Validate `quantity > 0` in `__post_init__`.",
+    "Add a `total` property returning `round(self.quantity * self.product.price, 2)`.",
+]
+
+[[exercises]]
+name = "Order"
+hints = [
+    "Use `items: list[LineItem] = field(default_factory=list)` so each Order gets its own list.",
+    "`add(self, item: LineItem)` appends to `self.items`; `@property def total(self)` returns `round(sum(i.total for i in self.items), 2)`.",
+]
+
+[[exercises]]
+name = "Order_from_rows"
+hints = [
+    "Use `cls` to create the order. The item rows already belong to that order, so you don't need to filter them.",
+    "Create a `Product` from each row's product ID, name (or ID if missing), and unit price. Wrap it in a `LineItem` and add it to the order.",
+]
+
+[[exercises]]
+name = "DiscountedOrder"
+hints = [
+    "Subclass `Order` and add `discount_pct: float = 0.0` (between 0 and 1).",
+    "Override `@property def total(self) -> float:` using `super().total * (1 - self.discount_pct)` rounded to 2 decimal places.",
+]

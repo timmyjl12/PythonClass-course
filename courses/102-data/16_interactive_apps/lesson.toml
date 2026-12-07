@@ -1,0 +1,39 @@
+id = "102.16"
+title = "Interactive apps"
+minutes = 55
+summary = "Turn a Python analysis into an interactive app with marimo UI controls, and see how Streamlit and Flask compare."
+objectives = [
+    "Build reactive filters with marimo UI elements (multiselect, date_range, slider)",
+    "Separate pure data-processing functions from UI layout",
+    "Compute KPI summary metrics and top-N tables from filtered orders",
+    "Compare marimo apps with Streamlit and Flask patterns",
+]
+prerequisites = ["102.15"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+legacy = [
+    "102/WebDevelopment/Flask/app.py",
+    "102/WebDevelopment/Flask/templates/post_data.html",
+]
+
+[[exercises]]
+name = "filter_orders"
+hints = [
+    "Keep only completed orders whose channel is in `channels` and whose `order_date` falls between `start` and `end` (inclusive).",
+    "Convert `start` and `end` with `pd.Timestamp(...)`, build a boolean mask with `.isin(channels)` and `.between(start_ts, end_ts)`, and return a copy.",
+]
+
+[[exercises]]
+name = "kpi_cards"
+hints = [
+    "Return a dict with keys `orders`, `net_sales`, and `avg_order`. Handle an empty DataFrame cleanly (zeros, not NaN).",
+    "`n = int(len(df))`; `sales = round(float(df['net_sales'].sum()), 2)`; `aov = round(sales / n, 2) if n else 0.0`.",
+]
+
+[[exercises]]
+name = "top_n_table"
+hints = [
+    "Group by `store_id`, aggregate order count and total `net_sales`, sort descending by `net_sales`, and take `.head(n)`.",
+    "Use named aggregation: `.groupby('store_id', as_index=False).agg(orders=('order_id', 'count'), net_sales=('net_sales', 'sum'))`, round `net_sales` to 2 dp, sort by `['net_sales', 'store_id']` descending/ascending, and reset the index.",
+]

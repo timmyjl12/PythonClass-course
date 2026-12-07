@@ -1,0 +1,29 @@
+"""103 graders share one SparkSession. Tests skip (and count as not passed) when Spark cannot start."""
+
+from __future__ import annotations
+
+import pytest
+
+from pyclass.spark import get_spark, why_unavailable
+
+
+@pytest.fixture(scope="session")
+def spark():
+    reason = why_unavailable()
+    if reason:
+        pytest.skip(reason)
+    session = get_spark("pyclass-grader")
+    if session is None:
+        pytest.skip("Spark failed to start on this machine")
+    return session
+
+
+@pytest.fixture(scope="session")
+def spark_delta():
+    reason = why_unavailable()
+    if reason:
+        pytest.skip(reason)
+    session = get_spark("pyclass-grader-delta", delta=True)
+    if session is None:
+        pytest.skip("Spark with Delta failed to start on this machine")
+    return session

@@ -1,0 +1,36 @@
+id = "000.03"
+title = "Git & GitHub basics"
+minutes = 40
+summary = "Track changes safely with Git: commits, branches, .gitignore, and how to handle a simple merge conflict."
+objectives = [
+    "Explain the difference between the working tree, staging area, and commit history",
+    "Use core Git commands: status, add, commit, log, diff, branch, switch, and merge",
+    "Write clear commit messages and ignore generated files with .gitignore",
+    "Resolve a simple merge conflict without losing work",
+]
+prerequisites = ["000.02"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "is_good_commit_message"
+hints = [
+    "Split the message into lines with `msg.splitlines()`. Check that there is at least one non-empty first line.",
+    "The first line must be <= 72 characters and not end with `.`. If there are more lines, line index 1 must be empty (`lines[1] == ''`).",
+]
+
+[[exercises]]
+name = "parse_status_porcelain"
+hints = [
+    "Each non-empty line in `git status --porcelain` has a 2-character status code at `line[:2]` and the path after a space at `line[3:]`.",
+    "Strip the status code (`code = line[:2].strip()`), then append `path` to `result.setdefault(code, [])`.",
+]
+
+[[exercises]]
+name = "should_ignore"
+hints = [
+    "Skip blank lines and lines starting with `#` in `patterns`. Normalize backslashes to `/` in `path`.",
+    "If a pattern ends with `/`, check whether that directory name appears in the path's directory parts. Otherwise match with `fnmatch.fnmatch` against both the full path and the filename.",
+]

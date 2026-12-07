@@ -1,0 +1,15 @@
+table,mess_type,rate,rows_affected,description
+orders,missing_customer,0.02,8,customer_id blanked on non-guest orders.
+orders,mixed_date_formats,0.05,20,order_date written as 'MM/DD/YYYY' or 'DD-Mon-YYYY' instead of ISO.
+orders,currency_strings,0.03,12,"order_total stored as text like '$1,234.50'."
+orders,duplicate_rows,0.01,4,Exact duplicate order rows (double-loaded extract).
+order_items,negative_quantity,0.005,4,quantity sign flipped (keying error).
+order_items,price_outlier,0.002,2,unit_price multiplied by 100 (missing decimal point).
+order_items,orphan_product,0.003,2,product_id that does not exist in products.
+customers,email_case_whitespace,0.04,6,email upper-cased and padded with spaces.
+customers,missing_email,0.03,4,email is empty.
+customers,name_whitespace,0.03,4,first_name has leading/trailing spaces.
+customers,state_lowercase,0.02,3,state written in lower case.
+customers,duplicate_customer,0.01,2,same person registered twice with a new customer_id.
+products,category_inconsistent,0.04,2,"category with stray case/whitespace, e.g. ' kitchen'."
+products,missing_cost,0.02,1,unit_cost is empty.

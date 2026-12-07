@@ -1,0 +1,151 @@
+customer_id,first_name,last_name,email,city,state,region,birth_year,loyalty_tier,marketing_opt_in,signup_date
+C0000001,Nadia,Kim,nadia.kim1@example.net,Cleveland,OH,Midwest,1979,Bronze,false,2023-06-19
+C0000002,Miles,Carter,miles.carter2@example.net,St. Louis,MO,Midwest,2003,Bronze,false,2023-06-05
+C0000003,Isaac,Lopez,isaac.lopez3@example.net,Milwaukee,WI,Midwest,1971,Bronze,false,2022-09-25
+C0000004,Grace,Allen,grace.allen4@mail.example,San Diego,CA,West,1992,Silver,true,2024-10-08
+C0000005,Aria,Rossi,aria.rossi5@example.net,Buffalo,NY,Northeast,1966,Bronze,true,2021-06-01
+C0000006,Elena,Lopez,elena.lopez6@example.com,Portland,OR,West,1958,Bronze,false,2020-05-20
+C0000007,Mia,Wright,mia.wright7@inbox.example,Pittsburgh,PA,Northeast,1975,Bronze,true,2019-02-15
+C0000008,Maya,Lopez,maya.lopez8@mail.example,Minneapolis,MN,Midwest,1975,Bronze,true,2022-01-19
+C0000009,Grace,Young,grace.young9@example.net,Houston,TX,Southwest,1993,Bronze,false,2020-08-27
+C0000010,Caleb,White,caleb.white10@example.net,Minneapolis,MN,Midwest,1956,Bronze,true,2024-04-04
+C0000011,Omar,Novak,omar.novak11@inbox.example,Salt Lake City,UT,West,1962,Bronze,false,2025-03-18
+C0000012,Sam,Wright,sam.wright12@example.net,St. Louis,MO,Midwest,1999,Bronze,true,2024-01-25
+C0000013,Luna,Wright,luna.wright13@example.com,Denver,CO,West,1950,Bronze,false,2025-06-13
+C0000014,Mia,Cohen,mia.cohen14@inbox.example,Houston,TX,Southwest,1968,Bronze,false,2020-06-21
+C0000015,Amara,Turner,amara.turner15@example.com,Denver,CO,West,1957,Silver,true,2021-07-23
+C0000016,Ruby,Clark,ruby.clark16@example.net,Tampa,FL,Southeast,1954,Bronze,true,2024-09-12
+C0000017,Tariq,Walker,tariq.walker17@example.com,Pittsburgh,PA,Northeast,1954,Gold,true,2022-05-18
+C0000018,Ava,Scott,ava.scott18@inbox.example,Tampa,FL,Southeast,1971,Bronze,false,2023-06-09
+C0000019,Mason,Thompson,mason.thompson19@example.net,Phoenix,AZ,Southwest,1960,Bronze,true,2018-09-21
+C0000020,Mia,Lee,mia.lee20@example.com,Hartford,CT,Northeast,1967,Bronze,false,2024-07-17
+C0000021,Ella,Hill,ella.hill21@example.com,Charlotte,NC,Southeast,1954,Bronze,false,2022-10-30
+C0000022,Ruby,Lewis,ruby.lewis22@example.com,Baltimore,MD,Southeast,1962,Bronze,true,2019-04-04
+C0000023,Tariq,Novak,tariq.novak23@example.org,Tampa,FL,Southeast,1988,Bronze,true,2020-10-16
+C0000024,Violet,Kim,violet.kim24@example.com,Providence,RI,Northeast,1954,Bronze,true,2025-01-29
+C0000025,Mateo,Walker,mateo.walker25@example.org,Richmond,VA,Southeast,1984,Bronze,true,2025-12-08
+C0000026,Chen,Hall,chen.hall26@mail.example,San Diego,CA,West,1986,Bronze,true,2024-10-20
+C0000027,Miles,Johnson,miles.johnson27@example.org,Boston,MA,Northeast,1957,Bronze,true,2024-06-16
+C0000028,Leo,Dubois,leo.dubois28@example.org,Salt Lake City,UT,West,1987,Bronze,true,2021-11-17
+C0000029,Theo,Thomas,theo.thomas29@example.com,Newark,NJ,Northeast,1984,Bronze,true,2024-03-19
+C0000030,Violet,Carter,violet.carter30@example.org,San Diego,CA,West,1968,Bronze,false,2024-12-02
+C0000031,Isaac,Wilson,isaac.wilson31@inbox.example,Chicago,IL,Midwest,1957,Bronze,false,2023-07-31
+C0000032,Eli,Thompson,eli.thompson32@example.net,Detroit,MI,Midwest,2004,Bronze,true,2022-05-15
+C0000033,Aria,Anderson,aria.anderson33@inbox.example,Cleveland,OH,Midwest,1997,Bronze,false,2024-05-07
+C0000034,Mei,Smith,mei.smith34@example.org,Pittsburgh,PA,Northeast,1953,Bronze,true,2024-07-01
+C0000035,Ruby,Adams,ruby.adams35@mail.example,Denver,CO,West,1954,Bronze,false,2018-07-27
+C0000036,Clara,Haddad,clara.haddad36@inbox.example,St. Louis,MO,Midwest,1984,Silver,false,2021-08-31
+C0000037,Amara,Kim,amara.kim37@mail.example,Minneapolis,MN,Midwest,1994,Silver,true,2023-05-01
+C0000038,Nora,Dubois,nora.dubois38@example.net,Seattle,WA,West,1994,Bronze,false,2019-11-04
+C0000039,Ava,Martin,ava.martin39@example.org,Salt Lake City,UT,West,1994,Bronze,false,2023-10-04
+C0000040,Kofi,Evans,kofi.evans40@example.org,Charlotte,NC,Southeast,1951,Bronze,false,2025-10-13
+C0000041,Violet,Young,violet.young41@example.com,San Diego,CA,West,1979,Bronze,false,2024-03-14
+C0000042,Jack,Phillips,jack.phillips42@example.org,Cleveland,OH,Midwest,1953,Bronze,true,2022-12-19
+C0000043,Omar,Hall,omar.hall43@example.net,Nashville,TN,Southeast,2000,Bronze,false,2023-03-14
+C0000044,Isaac,Clark,isaac.clark44@inbox.example,Buffalo,NY,Northeast,1989,Bronze,true,2022-08-27
+C0000045,Ruby,Lee,ruby.lee45@mail.example,San Diego,CA,West,1973,Bronze,false,2025-12-05
+C0000046,Andre,Nelson,andre.nelson46@example.net,Pittsburgh,PA,Northeast,1960,Bronze,true,2025-07-24
+C0000047,Zoe,Mitchell,zoe.mitchell47@example.net,Seattle,WA,West,2005,Bronze,false,2025-05-03
+C0000048,Ivy,Schmidt,ivy.schmidt48@inbox.example,Cleveland,OH,Midwest,1997,Bronze,true,2018-04-10
+C0000049,Ella,Nelson,ella.nelson49@example.com,San Diego,CA,West,1952,Platinum,false,2022-02-24
+C0000050,Theo,Baker,theo.baker50@example.org,Charlotte,NC,Southeast,1974,Bronze,false,2023-10-06
+C0000051,Hazel,Walker,hazel.walker51@mail.example,Houston,TX,Southwest,2004,Bronze,false,2021-01-19
+C0000052,Leila,Campbell,leila.campbell52@example.net,Tampa,FL,Southeast,1953,Silver,true,2024-08-31
+C0000053,Kofi,Patel,kofi.patel53@mail.example,Hartford,CT,Northeast,1977,Bronze,true,2021-11-18
+C0000054,Ruby,Brown,ruby.brown54@example.net,Newark,NJ,Northeast,1995,Gold,true,2022-09-21
+C0000055,Maya,Hall,maya.hall55@example.net,Pittsburgh,PA,Northeast,1986,Bronze,true,2020-01-19
+C0000056,Kofi,Novak,kofi.novak56@example.net,Newark,NJ,Northeast,1986,Bronze,true,2024-05-29
+C0000057,Mia,Martin,mia.martin57@example.net,Portland,OR,West,1983,Silver,true,2025-01-01
+C0000058,Nadia,Rossi,nadia.rossi58@example.org,Tampa,FL,Southeast,1979,Silver,true,2022-06-19
+C0000059,Luna,Roberts,luna.roberts59@example.com,Hartford,CT,Northeast,1993,Silver,true,2022-08-27
+C0000060,Iris,Cohen,iris.cohen60@example.com,Buffalo,NY,Northeast,2002,Bronze,false,2018-05-25
+C0000061,Ezra,Jackson,ezra.jackson61@inbox.example,Houston,TX,Southwest,1956,Bronze,true,2023-05-10
+C0000062,Chen,Haddad,chen.haddad62@inbox.example,Charlotte,NC,Southeast,1968,Bronze,false,2020-04-06
+C0000063,Arjun,Martin,arjun.martin63@inbox.example,Houston,TX,Southwest,1979,Platinum,false,2021-08-18
+C0000064,Caleb,Nguyen,caleb.nguyen64@example.net,Minneapolis,MN,Midwest,1963,Bronze,false,2021-06-07
+C0000065,Ezra,Nguyen,ezra.nguyen65@mail.example,Atlanta,GA,Southeast,1988,Bronze,true,2023-02-01
+C0000066,Leo,Kim,leo.kim66@mail.example,San Diego,CA,West,1967,Silver,false,2021-10-27
+C0000067,Elena,Okafor,elena.okafor67@example.net,Houston,TX,Southwest,1996,Bronze,false,2022-03-12
+C0000068,Leo,Scott,leo.scott68@example.org,Phoenix,AZ,Southwest,1984,Bronze,true,2023-09-04
+C0000069,Ella,Green,ella.green69@mail.example,St. Louis,MO,Midwest,1993,Bronze,true,2025-02-18
+C0000070,Mateo,Turner,mateo.turner70@example.org,Phoenix,AZ,Southwest,1975,Gold,false,2023-10-02
+C0000071,Yuki,Nguyen,yuki.nguyen71@inbox.example,Denver,CO,West,1985,Bronze,false,2018-03-24
+C0000072,Kofi,Patel,kofi.patel72@example.com,Houston,TX,Southwest,1956,Platinum,false,2021-08-28
+C0000073,Ruby,Young,ruby.young73@example.org,Boston,MA,Northeast,2005,Gold,false,2021-12-29
+C0000074,Jack,Allen,jack.allen74@mail.example,Charlotte,NC,Southeast,1988,Bronze,false,2019-08-25
+C0000075,Elena,Clark,elena.clark75@example.org,Hartford,CT,Northeast,1984,Bronze,true,2024-09-27
+C0000076,Caleb,Adams,caleb.adams76@mail.example,Portland,OR,West,2001,Bronze,true,2023-03-28
+C0000077,Mateo,Mitchell,mateo.mitchell77@example.net,Pittsburgh,PA,Northeast,1996,Bronze,false,2022-10-01
+C0000078,Isaac,Hall,isaac.hall78@example.net,Newark,NJ,Northeast,1978,Silver,true,2023-10-19
+C0000079,Yuki,Johnson,yuki.johnson79@inbox.example,Boston,MA,Northeast,2003,Bronze,false,2020-11-03
+C0000080,Hazel,Young,hazel.young80@example.net,Albuquerque,NM,Southwest,1952,Silver,false,2021-12-14
+C0000081,Tariq,Scott,tariq.scott81@example.org,Cleveland,OH,Midwest,1956,Bronze,true,2023-07-02
+C0000082,Elena,Johnson,elena.johnson82@inbox.example,Denver,CO,West,1990,Bronze,true,2025-09-16
+C0000083,Diego,Brown,diego.brown83@inbox.example,San Diego,CA,West,1997,Bronze,true,2024-05-12
+C0000084,Leila,Murphy,leila.murphy84@example.org,Seattle,WA,West,1973,Silver,true,2021-02-16
+C0000085,Miles,Novak,miles.novak85@mail.example,Portland,OR,West,2006,Bronze,true,2021-02-05
+C0000086,Nora,Nelson,nora.nelson86@example.com,Boston,MA,Northeast,1971,Bronze,true,2024-02-21
+C0000087,Miles,Dubois,miles.dubois87@inbox.example,Hartford,CT,Northeast,1963,Bronze,false,2024-07-21
+C0000088,Isaac,Patel,isaac.patel88@mail.example,Cleveland,OH,Midwest,1999,Gold,true,2021-09-09
+C0000089,Miles,Scott,miles.scott89@example.org,Detroit,MI,Midwest,1964,Bronze,false,2021-09-18
+C0000090,Amara,Schmidt,amara.schmidt90@example.org,Cleveland,OH,Midwest,1988,Bronze,true,2023-01-06
+C0000091,Isaac,Lewis,isaac.lewis91@inbox.example,Albuquerque,NM,Southwest,1953,Bronze,true,2024-04-10
+C0000092,Nora,Thomas,nora.thomas92@mail.example,Newark,NJ,Northeast,1964,Bronze,true,2020-08-22
+C0000093,Ruby,Baker,ruby.baker93@example.net,Seattle,WA,West,1976,Bronze,true,2025-07-18
+C0000094,Sam,Young,sam.young94@mail.example,Pittsburgh,PA,Northeast,1980,Bronze,false,2021-05-17
+C0000095,Priya,Tanaka,priya.tanaka95@example.net,St. Louis,MO,Midwest,1996,Bronze,true,2023-12-25
+C0000096,Elena,Hill,elena.hill96@mail.example,Houston,TX,Southwest,1959,Bronze,false,2025-04-25
+C0000097,Arjun,Lee,arjun.lee97@inbox.example,Cleveland,OH,Midwest,1957,Bronze,true,2019-08-26
+C0000098,Ruby,Lopez,ruby.lopez98@mail.example,Cleveland,OH,Midwest,1961,Bronze,true,2023-01-01
+C0000099,Amara,Cohen,amara.cohen99@example.org,Charlotte,NC,Southeast,1996,Gold,true,2022-05-11
+C0000100,Theo,Hall,theo.hall100@example.com,Tampa,FL,Southeast,1981,Bronze,false,2021-05-10
+C0000101,Diego,Smith,diego.smith101@inbox.example,Richmond,VA,Southeast,1970,Silver,true,2021-10-09
+C0000102,Jack,Hall,jack.hall102@inbox.example,Tampa,FL,Southeast,2006,Silver,true,2022-07-21
+C0000103,Mia,Brown,mia.brown103@example.org,San Diego,CA,West,1950,Bronze,true,2021-10-27
+C0000104,Zoe,Scott,zoe.scott104@example.org,Albuquerque,NM,Southwest,1991,Bronze,false,2025-01-01
+C0000105,Ivy,Johnson,ivy.johnson105@example.com,San Diego,CA,West,2004,Bronze,false,2024-08-19
+C0000106,Priya,Baker,priya.baker106@example.com,St. Louis,MO,Midwest,1960,Silver,true,2021-10-11
+C0000107,Leila,Okafor,leila.okafor107@example.net,Baltimore,MD,Southeast,1972,Bronze,false,2019-10-08
+C0000108,Ivy,Baker,ivy.baker108@example.net,Milwaukee,WI,Midwest,1973,Bronze,false,2018-01-31
+C0000109,Ezra,Adams,ezra.adams109@example.com,Milwaukee,WI,Midwest,2002,Bronze,true,2024-09-27
+C0000110,Priya,Johnson,priya.johnson110@mail.example,Pittsburgh,PA,Northeast,1956,Bronze,true,2025-08-28
+C0000111,Hiro,Thompson,hiro.thompson111@mail.example,Tampa,FL,Southeast,1956,Bronze,true,2020-09-21
+C0000112,Fatima,Mitchell,fatima.mitchell112@mail.example,Houston,TX,Southwest,1958,Silver,false,2023-06-29
+C0000113,Mia,Scott,mia.scott113@example.org,Pittsburgh,PA,Northeast,1985,Bronze,false,2019-06-09
+C0000114,Clara,Cohen,clara.cohen114@example.net,Hartford,CT,Northeast,1959,Bronze,true,2025-01-13
+C0000115,Nadia,White,nadia.white115@mail.example,Denver,CO,West,1986,Silver,true,2022-02-06
+C0000116,Mateo,Silva,mateo.silva116@example.net,Chicago,IL,Midwest,2005,Bronze,true,2021-01-04
+C0000117,Nadia,Brown,nadia.brown117@example.com,Houston,TX,Southwest,1994,Bronze,true,2020-12-09
+C0000118,Ethan,Anderson,ethan.anderson118@example.net,Houston,TX,Southwest,1980,Bronze,true,2020-04-06
+C0000119,Priya,King,priya.king119@example.net,Minneapolis,MN,Midwest,1980,Bronze,true,2023-09-06
+C0000120,Eli,Roberts,eli.roberts120@inbox.example,Houston,TX,Southwest,1975,Bronze,true,2024-07-27
+C0000121,Theo,Baker,theo.baker121@inbox.example,Tampa,FL,Southeast,1992,Silver,true,2025-03-03
+C0000122,Isaac,Nelson,isaac.nelson122@example.com,Buffalo,NY,Northeast,1979,Bronze,false,2020-07-19
+C0000123,Liam,Lopez,liam.lopez123@example.com,Atlanta,GA,Southeast,1992,Platinum,true,2022-03-13
+C0000124,Liam,Jackson,liam.jackson124@example.com,Chicago,IL,Midwest,1961,Bronze,false,2020-01-19
+C0000125,Theo,Evans,theo.evans125@mail.example,Albuquerque,NM,Southwest,1993,Bronze,true,2022-11-22
+C0000126,Caleb,Patel,caleb.patel126@example.net,Cleveland,OH,Midwest,1997,Bronze,true,2025-10-19
+C0000127,Sofia,Hill,sofia.hill127@mail.example,Houston,TX,Southwest,1966,Bronze,true,2021-06-01
+C0000128,Ethan,Moore,ethan.moore128@example.com,Denver,CO,West,1958,Bronze,true,2020-06-30
+C0000129,Leila,Lewis,leila.lewis129@example.org,Salt Lake City,UT,West,1984,Bronze,true,2023-01-02
+C0000130,Priya,Carter,priya.carter130@example.net,Charlotte,NC,Southeast,1999,Bronze,true,2018-04-19
+C0000131,Ruby,Brown,ruby.brown131@example.org,Tampa,FL,Southeast,1951,Silver,true,2023-10-31
+C0000132,Yuki,Haddad,yuki.haddad132@example.net,Nashville,TN,Southeast,1974,Bronze,true,2022-03-25
+C0000133,Isaac,Turner,isaac.turner133@example.net,Boston,MA,Northeast,1967,Bronze,true,2022-11-30
+C0000134,Iris,Davis,iris.davis134@inbox.example,Seattle,WA,West,1999,Bronze,true,2022-10-22
+C0000135,Omar,Hall,omar.hall135@inbox.example,San Diego,CA,West,1964,Bronze,false,2019-03-08
+C0000136,Iris,Baker,iris.baker136@inbox.example,Providence,RI,Northeast,1976,Bronze,false,2022-12-02
+C0000137,Stella,Nguyen,stella.nguyen137@mail.example,Cleveland,OH,Midwest,2005,Silver,false,2022-08-26
+C0000138,Tariq,Rossi,tariq.rossi138@example.com,Houston,TX,Southwest,1976,Silver,true,2022-08-07
+C0000139,Arjun,Murphy,arjun.murphy139@inbox.example,Baltimore,MD,Southeast,1999,Platinum,true,2021-04-20
+C0000140,Eli,Evans,eli.evans140@example.org,Richmond,VA,Southeast,1992,Bronze,false,2024-08-10
+C0000141,Nadia,Cohen,nadia.cohen141@example.com,St. Louis,MO,Midwest,1998,Silver,true,2022-03-30
+C0000142,Arjun,Okafor,arjun.okafor142@mail.example,Tampa,FL,Southeast,1983,Bronze,true,2022-05-03
+C0000143,Caleb,Nguyen,caleb.nguyen143@example.org,Richmond,VA,Southeast,1969,Bronze,true,2022-11-14
+C0000144,Noah,Murphy,noah.murphy144@inbox.example,Nashville,TN,Southeast,1953,Bronze,false,2022-06-24
+C0000145,Noah,Green,noah.green145@inbox.example,Milwaukee,WI,Midwest,1970,Silver,true,2023-12-19
+C0000146,Maya,Anderson,maya.anderson146@example.net,San Diego,CA,West,1959,Bronze,true,2023-07-16
+C0000147,Leo,Tanaka,leo.tanaka147@example.net,San Diego,CA,West,2004,Bronze,true,2020-04-05
+C0000148,Nora,Rossi,nora.rossi148@mail.example,Richmond,VA,Southeast,1978,Bronze,false,2019-11-16
+C0000149,Ezra,Green,ezra.green149@inbox.example,San Diego,CA,West,1963,Bronze,true,2024-10-04
+C0000150,Clara,Walker,clara.walker150@mail.example,Tampa,FL,Southeast,1982,Bronze,false,2023-03-18

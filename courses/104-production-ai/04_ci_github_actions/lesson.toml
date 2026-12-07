@@ -1,0 +1,36 @@
+id = "104.04"
+title = "CI with GitHub Actions"
+minutes = 45
+summary = "Automate linting, testing, and matrix builds on every push and pull request using GitHub Actions workflows."
+objectives = [
+    "Read and author GitHub Actions YAML workflows",
+    "Configure matrix builds across Python versions and operating systems",
+    "Validate that a workflow runs required checkout, lint, and test steps",
+    "Calculate total matrix job counts and apply caching and secrets safely",
+]
+prerequisites = ["104.03"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "make_workflow"
+hints = [
+    "Return a dict with keys `'name'`, `'on'`, and `'jobs'` containing a `'test'` job.",
+    "Put `strategy.matrix.python` set to `list(python_versions)` and include steps for checkout (`actions/checkout@v4`), lint (`ruff`), and tests (`pytest`).",
+]
+
+[[exercises]]
+name = "has_required_steps"
+hints = [
+    "Iterate over all jobs in `wf.get('jobs', {}).values()` and inspect each step's `uses` and `run` fields.",
+    "Check that across the workflow steps you see checkout (`actions/checkout`), ruff (`ruff`), and pytest (`pytest`).",
+]
+
+[[exercises]]
+name = "matrix_size"
+hints = [
+    "For each job in `wf.get('jobs', {}).values()`, look up `job.get('strategy', {}).get('matrix', {})`.",
+    "Multiply the lengths of all list values in that matrix (excluding `'include'`/`'exclude'`), or count `1` if the job has no matrix, and sum across all jobs.",
+]

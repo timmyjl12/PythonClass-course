@@ -1,0 +1,44 @@
+id = "101.09"
+title = "Errors & exceptions"
+minutes = 40
+summary = "Handle failures cleanly with try/except/else/finally, raise clear errors, define custom exceptions, and validate messy rows."
+objectives = [
+    "Catch specific exceptions with try/except/else/finally",
+    "Raise informative exceptions and chain causes with raise ... from",
+    "Define a custom exception class for domain validation",
+    "Choose between EAFP and LBYL and use context managers for safe cleanup",
+    "Separate valid rows from bad rows when parsing messy data",
+]
+prerequisites = ["101.08"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/Basics.ipynb#Errors / Exceptions", "101/Files.ipynb#Error Handling"]
+
+[[exercises]]
+name = "parse_money"
+hints = [
+    "Strip whitespace, remove leading '$' and commas, then convert with float().",
+    "Raise ValueError with a helpful message if the text is empty or cannot be parsed as a number.",
+]
+
+[[exercises]]
+name = "safe_divide"
+hints = [
+    "Use try: return a / b except ZeroDivisionError: return default.",
+    "Avoid catching bare Exception so real bugs like TypeError still surface.",
+]
+
+[[exercises]]
+name = "check_quantity"
+hints = [
+    "Define `class InvalidQuantityError(ValueError): pass` and raise it when `q <= 0` or not an int (watch out: bool is a subclass of int).",
+    "Return `q` unchanged when it is a positive integer.",
+]
+
+[[exercises]]
+name = "parse_rows"
+hints = [
+    "Loop over `rows`, calling `parse_money` on `row['order_total']` and `check_quantity` on `row['quantity']`.",
+    "Catch `(ValueError, KeyError)` to append an error message to `errors` instead of crashing; append cleaned dicts to `good`.",
+]

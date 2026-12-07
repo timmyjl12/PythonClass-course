@@ -1,0 +1,60 @@
+id = "102.01"
+title = "Cleaning messy data"
+minutes = 60
+summary = "Turn a messy raw retail extract into a clean, reconciled dataset using repeatable pandas pipelines."
+objectives = [
+    "Inspect a raw dataset against a mess manifest",
+    "Parse currency strings and mixed date formats safely",
+    "Normalise text fields such as emails, names, and state codes",
+    "Remove exact duplicates and detect orphan foreign keys with anti-joins",
+    "Flag numeric outliers with the interquartile range (IQR) rule",
+    "Reconcile a cleaned table against a trusted baseline",
+]
+prerequisites = ["101.19"]
+groups = ["core", "data"]
+graded = true
+export = "html"
+max_seconds = 120
+legacy = []
+
+[[exercises]]
+name = "parse_money_column"
+hints = [
+    "Convert to string, strip '$' and commas, then call pd.to_numeric(..., errors='coerce').",
+    "`s.astype('string').str.replace('$', '', regex=False).str.replace(',', '', regex=False).str.strip()` then `pd.to_numeric(..., errors='coerce').astype(float)`.",
+]
+
+[[exercises]]
+name = "parse_mixed_dates"
+hints = [
+    "pandas 2.x supports `format='mixed'` in `pd.to_datetime`.",
+    "`pd.to_datetime(s, format='mixed', errors='coerce')` parses ISO, MM/DD/YYYY, and DD-Mon-YYYY together.",
+]
+
+[[exercises]]
+name = "normalise_emails"
+hints = [
+    "Use the `.str` accessor to strip whitespace and lowercase (or casefold) each email.",
+    "`s.astype('string').str.strip().str.casefold()` preserves missing values as `<NA>`.",
+]
+
+[[exercises]]
+name = "drop_exact_duplicates"
+hints = [
+    "DataFrames have a `drop_duplicates()` method that keeps the first occurrence by default.",
+    "`df.drop_duplicates(keep='first').reset_index(drop=True)` removes exact duplicates and gives a clean index.",
+]
+
+[[exercises]]
+name = "find_orphans"
+hints = [
+    "An anti-join finds rows in `items` whose `product_id` is not in `products['product_id']`.",
+    "`items[~items['product_id'].isin(products['product_id'])].copy()` returns the orphan rows.",
+]
+
+[[exercises]]
+name = "iqr_outliers"
+hints = [
+    "Compute Q1 = s.quantile(0.25), Q3 = s.quantile(0.75), and IQR = Q3 - Q1.",
+    "Return a boolean Series: `(s < q1 - 1.5 * iqr) | (s > q3 + 1.5 * iqr)`.",
+]

@@ -1,0 +1,51 @@
+id = "101.04"
+title = "Lists, tuples & sets"
+minutes = 45
+summary = "Store many values at once: ordered lists you can edit, fixed tuples for records, and sets for unique values."
+objectives = [
+    "Create, index, slice and modify lists",
+    "Choose between list, tuple and set for a task",
+    "Unpack tuples into named variables",
+    "Use set operations to compare groups of values",
+    "Turn a data column into a list and summarise it",
+]
+prerequisites = []
+groups = ["core"]
+graded = true
+export = "html"
+legacy = ["101/Lists.ipynb", "101/Basics.ipynb#Lists", "101/Basics.ipynb#Tuples and Sets"]
+
+[[exercises]]
+name = "last_n_items"
+hints = [
+    "Negative slices count from the end of the list.",
+    "`items[-n:]` gives the last n items. What should happen when n is 0?",
+]
+
+[[exercises]]
+name = "add_to_cart"
+hints = [
+    "The test checks that the original list is unchanged. Make a copy first.",
+    "`new = cart.copy()`, then `new.append(item)` and return `new`.",
+]
+
+[[exercises]]
+name = "unique_categories"
+hints = [
+    "A set removes duplicates for you.",
+    "`sorted(set(categories))` returns a sorted list of unique values.",
+]
+
+[[exercises]]
+name = "shared_products"
+hints = [
+    "Convert both lists to sets, then use the intersection operator.",
+    "`sorted(set(a) & set(b))`",
+]
+
+[[exercises]]
+name = "store_label"
+hints = [
+    "Unpack the tuple: `store_id, city, state = store`.",
+    "Return an f-string: `f\"{store_id} – {city}, {state}\"` (that is an en dash).",
+]

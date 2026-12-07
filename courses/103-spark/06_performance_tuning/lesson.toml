@@ -1,0 +1,46 @@
+id = "103.06"
+title = "Performance tuning & query plans"
+minutes = 50
+summary = "Read Spark execution plans, control partitions and shuffles, spot data skew, and use broadcast joins and caching."
+objectives = [
+    "Inspect physical query plans with explain() to spot shuffles and broadcasts",
+    "Measure partition counts and skew across a DataFrame",
+    "Choose between repartition and coalesce when sizing output files",
+    "Speed up small-table joins with broadcast hints and Adaptive Query Execution (AQE)",
+    "Cache reused DataFrames safely and unpersist them when done",
+]
+prerequisites = ["103.05"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = []
+
+[[exercises]]
+name = "partition_summary"
+hints = [
+    "Add a column with F.spark_partition_id(), group by it, and count rows per partition.",
+    "Use df.rdd.getNumPartitions() for total partitions, and guard against empty DataFrames when computing skew_ratio.",
+]
+
+[[exercises]]
+name = "repartition_for_write"
+hints = [
+    "When by_col is provided, call df.repartition(target_partitions, by_col).",
+    "When by_col is None, use coalesce if shrinking partitions to avoid a full shuffle, otherwise repartition.",
+]
+
+[[exercises]]
+name = "broadcast_join_sales"
+hints = [
+    "Filter orders_df to status == 'completed', then join with F.broadcast(stores_df) on 'store_id'.",
+    "Group by 'region', sum 'net_sales' rounded to 2 decimals as 'total_sales', and order descending.",
+]
+
+[[exercises]]
+name = "plan_has_broadcast"
+hints = [
+    "Access the physical plan string via df._jdf.queryExecution().executedPlan().toString().",
+    "Return True if 'BroadcastHashJoin' or 'BroadcastExchange' appears in that string.",
+]

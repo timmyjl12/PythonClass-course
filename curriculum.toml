@@ -1,0 +1,37 @@
+# Course catalog — the single source of navigation (plan delta R2).
+# Tracks are listed in learning order. Lessons live in courses/<track.dir>/<lesson.dir>/
+# and each one has its own lesson.toml. `course validate` checks this file against the disk.
+
+[course]
+title = "Python, Start to Production"
+dataset = "Harbor Goods Co. (fictional retail)"
+
+[[tracks]]
+id = "000"
+dir = "000-onboarding"
+title = "Onboarding"
+summary = "Learn how this course works, set up your tools, and learn the habits that make the rest easier."
+
+[[tracks]]
+id = "101"
+dir = "101-fundamentals"
+title = "Python Fundamentals"
+summary = "The core language, from your first variable to a tested program that builds an Excel report."
+
+[[tracks]]
+id = "102"
+dir = "102-data"
+title = "Data & Intermediate Python"
+summary = "Clean, analyse, chart, forecast and automate with real-shaped retail data, then ship it as tools and apps."
+
+[[tracks]]
+id = "103"
+dir = "103-spark"
+title = "Spark & Databricks"
+summary = "Scale the same analysis to millions of rows with PySpark, Delta Lake and a medallion pipeline."
+
+[[tracks]]
+id = "104"
+dir = "104-production-ai"
+title = "Production & AI"
+summary = "Package, test, ship and serve Python, then add LLMs, retrieval and evaluation, the professional way."

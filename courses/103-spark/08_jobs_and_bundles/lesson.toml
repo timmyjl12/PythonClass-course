@@ -1,0 +1,46 @@
+id = "103.08"
+title = "Databricks Jobs & Asset Bundles"
+minutes = 45
+summary = "Package Spark scripts into repeatable Databricks Jobs with Asset Bundles (databricks.yml), environments, parameters, and CI/CD."
+objectives = [
+    "Model multi-task Databricks Jobs with task dependencies (DAGs)",
+    "Read and author a Databricks Asset Bundle (databricks.yml) configuration",
+    "Validate bundle YAML structure programmatically with PyYAML",
+    "Separate dev and prod targets using bundle variables and overrides",
+    "Distinguish local testing from workspace deployment in CI/CD",
+]
+prerequisites = ["103.07"]
+groups = ["core", "spark"]
+graded = true
+export = "html"
+max_seconds = 300
+requires = ["spark"]
+legacy = []
+
+[[exercises]]
+name = "build_bundle_dict"
+hints = [
+    "Return a dict with top-level keys 'bundle', 'resources', and 'targets'.",
+    "Under resources.jobs[job_name], put 'name' and 'tasks': [{'task_key': task_key, 'spark_python_task': {'python_file': script_path}}].",
+]
+
+[[exercises]]
+name = "validate_bundle_yaml"
+hints = [
+    "Parse with yaml.safe_load inside a try/except yaml.YAMLError, and check that the root is a dict.",
+    "Check bundle.name is a non-empty string, targets is a non-empty dict, and any jobs under resources.jobs have non-empty tasks with task_key.",
+]
+
+[[exercises]]
+name = "add_task_dependency"
+hints = [
+    "Use copy.deepcopy(job) so you do not mutate the caller's dict.",
+    "Find the task with task['task_key'] == task_key, set task['depends_on'] = [{'task_key': d} for d in depends_on], or raise KeyError.",
+]
+
+[[exercises]]
+name = "resolve_target_params"
+hints = [
+    "Start with {k: v['default'] for k, v in bundle.get('variables', {}).items() if 'default' in v}.",
+    "Look up bundle['targets'][target] (raising KeyError if missing) and update the dict with target_cfg.get('variables', {}).",
+]

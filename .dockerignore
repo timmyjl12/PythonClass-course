@@ -1,0 +1,13 @@
+.venv
+.git
+build
+workspace
+.course
+data/small
+data/medium
+data/large
+archive
+.pi
+.plan
+**/__pycache__
+**/.ipynb_checkpoints

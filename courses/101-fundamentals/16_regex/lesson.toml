@@ -1,0 +1,50 @@
+id = "101.16"
+title = "Regular expressions"
+minutes = 40
+summary = "Match, extract, validate and clean structured text patterns with Python's re module."
+objectives = [
+    "Decide when a regular expression is better than plain string methods",
+    "Use re.search, re.fullmatch, re.findall, re.sub and re.split",
+    "Write patterns with character classes, quantifiers, anchors and named groups",
+    "Validate Harbor Goods SKUs and extract promo codes and dates from messy text",
+]
+prerequisites = ["101.15"]
+groups = ["core"]
+graded = true
+export = "html"
+legacy = []
+
+[[exercises]]
+name = "is_valid_sku"
+hints = [
+    "A Harbor Goods SKU is 'HG-', three uppercase letters, '-', and five digits.",
+    'Use re.fullmatch(r"HG-[A-Z]{3}-\d{5}", s) and return bool(...).',
+]
+
+[[exercises]]
+name = "extract_promo_codes"
+hints = [
+    "Promo codes are uppercase letters followed by two digits, like SUMMER22 or BLACKFRI22.",
+    'Use re.findall(r"\b[A-Z]{3,}\d{2}\b", text).',
+]
+
+[[exercises]]
+name = "normalise_phone"
+hints = [
+    "Extract all digits with re.sub(r'\\D', '', s), or match three groups of 3, 3, and 4 digits.",
+    "If there are 10 digits (or 11 starting with '1', drop the leading '1'), format as f'{d[:3]}-{d[3:6]}-{d[6:]}'; otherwise return None.",
+]
+
+[[exercises]]
+name = "parse_any_date"
+hints = [
+    "Try matching each of the three formats (YYYY-MM-DD, MM/DD/YYYY, DD-Mon-YYYY) with re.fullmatch or datetime.strptime.",
+    "Remember to guard against invalid calendar dates like 2024-02-30 by catching ValueError and returning None.",
+]
+
+[[exercises]]
+name = "mask_emails"
+hints = [
+    "Capture the first character of the local part and the '@domain' part in groups.",
+    'Use re.sub(r"\b([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b", r"\1***\2", text).',
+]
