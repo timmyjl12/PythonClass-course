@@ -15,6 +15,6 @@ ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
 WORKDIR /course
 COPY pyproject.toml uv.lock README.md ./
 RUN mkdir -p src/pyclass && touch src/pyclass/__init__.py \
-    && uv sync --locked --group spark --group ai --no-install-project
+    && uv sync --locked --group spark --group ai --group jupyter --no-install-project
 
 CMD ["uv", "run", "course"]

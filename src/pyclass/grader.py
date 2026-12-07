@@ -17,9 +17,22 @@ from .paths import repo_root
 _FORCE_OFFLINE = ("PYCLASS_LLM_BASE_URL", "PYCLASS_LLM_API_KEY", "PYCLASS_LLM_MODEL")
 
 
+# Third-party notices learners cannot act on (see pyclass/__init__.py). Set through the environment so they are
+# silenced in every subprocess the course starts, whatever a lesson happens to import first.
+_QUIET_WARNINGS = ",".join(
+    [
+        "ignore:PySpark does not yet fully support pandas:FutureWarning",
+        "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+    ]
+)
+
+
 def offline_env(**extra: str) -> dict[str, str]:
     env = {k: v for k, v in os.environ.items() if k not in _FORCE_OFFLINE}
-    env.update(PYTHONIOENCODING="utf-8", **extra)
+    quiet = ",".join(filter(None, [env.get("PYTHONWARNINGS", ""), _QUIET_WARNINGS]))
+    env.update(
+        PYTHONIOENCODING="utf-8", PYTHONWARNINGS=quiet, MLFLOW_DISABLE_AGENT_HINT="1", **extra
+    )
     return env
 
 
@@ -122,10 +135,19 @@ def grade(lesson: Lesson, target: str = "workspace", timeout: int = 300) -> Grad
                         message = first[0] if first else tag
                         break
                 report.tests.append(TestResult(case.get("name", "?"), status, message))
-        if not report.tests:
-            # Collection failed (e.g. a syntax error in the learner's file): every exercise fails visibly.
-            tail = report.output.strip().splitlines()[-1:] or ["the checks could not start"]
+        belongs = any(_belongs(t.name, ex.name) for t in report.tests for ex in lesson.exercises)
+        if lesson.exercises and not belongs:
+            # The test file itself could not be collected (pytest reports a single "collection failure" case or
+            # nothing). Show every exercise as failed with the real reason instead of "0/0 not attempted".
+            errors = [
+                ln.strip()[2:].strip()
+                for ln in report.output.splitlines()
+                if ln.strip().startswith("E ")
+            ]
+            tail = report.output.strip().splitlines() or ["the checks could not start"]
+            reason = errors[-1] if errors else tail[-1]
             report.tests = [
-                TestResult(f"test_{ex.name}", "error", tail[0]) for ex in lesson.exercises
+                TestResult(f"test_{ex.name}", "error", f"could not run the checks: {reason}")
+                for ex in lesson.exercises
             ]
     return report

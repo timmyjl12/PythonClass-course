@@ -78,6 +78,15 @@ def test_lazy_monthly(ex, orders_pl, tmp_path):
     assert months == sorted(months), "sort by month ascending"
     expected_total = orders_pl.filter(pl.col("status") == "completed")["net_sales"].sum()
     assert math.isclose(got["net_sales"].sum(), expected_total, abs_tol=0.05)
+    assert got["month"].n_unique() == got.height, (
+        "one row per month: truncate dates to the month before grouping"
+    )
+    n_months = (
+        orders_pl.filter(pl.col("status") == "completed")["order_date"]
+        .dt.truncate("1mo")
+        .n_unique()
+    )
+    assert got.height == n_months
 
 
 def test_to_pandas_sorted(ex):

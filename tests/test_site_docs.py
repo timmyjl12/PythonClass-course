@@ -21,6 +21,20 @@ def test_site_skeleton_has_every_lesson_and_no_broken_links(tmp_path: Path) -> N
     assert site.broken_links(out) == []
 
 
+def test_site_links_to_the_public_repository(tmp_path: Path) -> None:
+    out = site.build(out=tmp_path / "site", export_lessons=False, log=lambda _m: None)
+    cat = catalog.load()
+    assert cat.repo_url.startswith("https://github.com/")
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert (
+        f"href='{cat.repo_url}'" in home
+        and "Get the code" in home
+        and f"git clone {cat.repo_url}.git" in home
+    )
+    lesson = (out / "lessons" / "101.04.html").read_text(encoding="utf-8")
+    assert f"{cat.repo_url}/tree/main/courses/101-fundamentals/04_collections" in lesson
+
+
 def test_readme_generation_is_idempotent() -> None:
     once = docs.render()
     assert "<!-- TRACKS:START" in once and "| Track | Lessons |" in once

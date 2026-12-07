@@ -5,7 +5,7 @@ an LLM. Every lesson is a live notebook with exercises that check themselves. Th
 (fictional) retail company, **Harbor Goods Co.**, so every new skill builds on the last.
 
 ```bash
-uv sync                 # install everything (Python included)
+uv sync                 # install Python and the core course (extras: see SETUP.md)
 uv run course           # menu, or:
 uv run course next      # what should I do now?
 ```

@@ -538,7 +538,9 @@ def docker_cmd(ctx: typer.Context) -> None:
             raise typer.Exit(rc)
     port = os.environ.get("PYCLASS_PORT", "2718")
     # Arguments are passed positionally to bash ("$@"), never re-joined into a string, so quoting survives.
-    script = 'uv sync --locked --group spark --group ai -q && exec uv run course "$@"'
+    script = (
+        'uv sync --locked --group spark --group ai --group jupyter -q && exec uv run course "$@"'
+    )
     cmd = [
         "docker", "run", "--rm",
         *(["-it"] if sys.stdin.isatty() and sys.stdout.isatty() else []),
@@ -621,7 +623,7 @@ def build_site(
 
     try:
         path = build(out=out, only=lessons_only, export_lessons=not no_export, log=console.print)
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         console.print(f"[red]{exc}[/red]")
         raise typer.Exit(2) from exc
     console.print(f"[green]✔ site built: {path / 'index.html'}[/green]")

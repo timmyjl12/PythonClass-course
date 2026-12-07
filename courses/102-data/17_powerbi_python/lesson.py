@@ -178,7 +178,7 @@ def _(fy_start, pd):
             "month_name": _dates.month_name(),
             "quarter": _dates.quarter,
             "iso_week": _dates.isocalendar().week.astype(int).to_numpy(),
-            "is_weekend": _dates.dayofweek >= 5,
+            "is_weekend": _dates.day_of_week >= 5,
             "fiscal_year": _dates.year + (_dates.month >= _start_m).astype(int)
             if _start_m > 1
             else _dates.year,

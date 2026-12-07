@@ -41,8 +41,8 @@ INSTALL_HINT = {
     "core": "uv sync",
     "data": "uv sync  (the data group is installed by default)",
     "web": "uv sync  (the web group is installed by default)",
-    "spark": "uv sync --group spark   (also needs Java 17+: https://adoptium.net)",
-    "ai": "uv sync --group ai",
+    "spark": "uv sync --inexact --group spark   (also needs Java 17+: https://adoptium.net)",
+    "ai": "uv sync --inexact --group ai",
 }
 
 

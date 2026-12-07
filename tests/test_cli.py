@@ -95,7 +95,7 @@ def test_missing_group_gives_install_command_not_traceback(
     monkeypatch.setattr(doctor, "has_module", lambda name: name not in {"pyspark", "delta"})
     r = run("start", "101.01", "--no-open")
     assert r.exit_code == 0
-    assert "uv sync --group spark" in r.output
+    assert "uv sync --inexact --group spark" in r.output
     r = run("verify", "101.01")
     assert "skipped" in r.output
 

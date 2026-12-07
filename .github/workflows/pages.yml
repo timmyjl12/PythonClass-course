@@ -2,8 +2,8 @@ name: course-site
 
 # Builds the course website (all 62 lessons, Spark included) and publishes it to GitHub Pages.
 # The live site is served from the PUBLIC snapshot repo (timmyjl12/PythonClass-course), because Pages is not
-# available for this private repo on the current plan. Here it runs only on demand, and only in the public repo
-# does it run on every push to main.
+# available for this private repo on the current plan. In a private repo both jobs are skipped (the `if` below),
+# even when dispatched manually; in the public repo it runs on every push to main.
 on:
   push:
     branches: [main]
@@ -11,12 +11,10 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false # never cut off a deployment half-way
 
 jobs:
   build:
@@ -37,6 +35,8 @@ jobs:
         run: uv run course build site
       - name: Link check
         run: uv run python -c "from pathlib import Path; from pyclass.site import broken_links; b = broken_links(Path('build/site')); print('\n'.join(b)); raise SystemExit(1 if b else 0)"
+      - name: No warnings or build paths in published pages
+        run: uv run python docker/scan_site_noise.py build/site/lessons/app --fail-on-warnings
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -45,6 +45,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write # deploy rights only here, not in the job that runs course code
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

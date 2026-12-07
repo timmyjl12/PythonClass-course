@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import os
 import shutil
 import sys
@@ -25,6 +26,34 @@ def why_unavailable() -> str | None:
             "WSL2 (recommended), with `course docker 103`, or on Databricks Free Edition. See 103.01."
         )
     return None
+
+
+@contextlib.contextmanager
+def _quiet_jvm_startup():
+    """Hide the JVM's start-up chatter (Ivy jar resolution, log4j banners) from lesson output.
+
+    The JVM writes to the process's real stderr (fd 2), not to Python's sys.stderr, so redirect fd 2 itself.
+    The text is kept and replayed only if start-up fails, so errors are never hidden.
+    """
+    try:
+        fd = sys.stderr.fileno()
+    except (AttributeError, OSError, ValueError):  # e.g. a notebook UI stream without a real fd
+        yield
+        return
+    sys.stderr.flush()
+    saved = os.dup(fd)
+    with tempfile.TemporaryFile(mode="w+b") as buf:
+        os.dup2(buf.fileno(), fd)
+        ok = False
+        try:
+            yield
+            ok = True
+        finally:
+            os.dup2(saved, fd)
+            os.close(saved)
+            if not ok:
+                buf.seek(0)
+                sys.stderr.write(buf.read().decode("utf-8", "replace")[-4000:])
 
 
 LAST_ERROR: str | None = None  # why the last get_spark() returned None (shown in skip messages)
@@ -65,7 +94,8 @@ def get_spark(app_name: str = "pyclass", delta: bool = False) -> Any | None:
         builder = configure_spark_with_delta_pip(builder)
     for attempt in (1, 2):
         try:
-            spark = builder.getOrCreate()
+            with _quiet_jvm_startup():
+                spark = builder.getOrCreate()
             break
         except Exception as exc:
             first = str(exc).strip().splitlines()[:1]

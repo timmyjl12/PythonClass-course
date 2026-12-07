@@ -72,8 +72,10 @@ def test_normalize_sales_builtin(ex, spark):
     res = ex.normalize_sales_builtin(df, "net_sales")
     assert "z_score" in res.columns
     z_vals = [round(r["z_score"], 4) for r in res.orderBy("id").collect()]
-    assert z_vals[1] == 0.0
-    assert z_vals[0] == pytest.approx(-z_vals[2], abs=1e-4)
+    # population std of [10, 20, 30] is 8.1650, so z = [-1.2247, 0, 1.2247] (sample std would give ±1.0)
+    assert z_vals == pytest.approx([-1.2247, 0.0, 1.2247], abs=1e-3), (
+        "divide by F.stddev_pop, not stddev_samp"
+    )
 
 
 def test_normalize_sales_builtin__constant_values(ex, spark):

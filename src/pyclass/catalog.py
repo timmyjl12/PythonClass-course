@@ -70,6 +70,8 @@ class Track:
 class Catalog:
     title: str
     tracks: tuple[Track, ...]
+    repo_url: str = ""  # public source repository (optional)
+    branch: str = "main"
 
     @property
     def lessons(self) -> list[Lesson]:
@@ -152,7 +154,13 @@ def load(root: Path | None = None) -> Catalog:
         tracks.append(
             Track(id=t["id"], dir=tdir, title=t["title"], summary=t["summary"], lessons=lessons)
         )
-    return Catalog(title=cfg["course"]["title"], tracks=tuple(tracks))
+    course = cfg["course"]
+    return Catalog(
+        title=course["title"],
+        tracks=tuple(tracks),
+        repo_url=course.get("repo_url", "").rstrip("/"),
+        branch=course.get("branch", "main"),
+    )
 
 
 # ------------------------------------------------------------------------------ validation

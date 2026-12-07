@@ -55,7 +55,7 @@ def _(mo):
 
     | Environment | Best for | How to start |
     |---|---|---|
-    | **WSL2 (Ubuntu)** | Fast local work on Windows | Install Java 17 + `uv sync --group spark` inside WSL2 |
+    | **WSL2 (Ubuntu)** | Fast local work on Windows | Install Java 17 + `uv sync --inexact --group spark` inside WSL2 |
     | **Docker** | Zero-setup, identical to CI | `uv run course docker start 103.01` |
     | **Databricks Free Edition** | Cloud notebooks + Unity Catalog | Upload or copy the code into a free workspace |
 

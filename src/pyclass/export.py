@@ -158,7 +158,7 @@ def open_jupyter(lesson: Lesson) -> int:
     import importlib.util
 
     if importlib.util.find_spec("jupyterlab") is None:
-        print("JupyterLab is not installed. Run: uv sync --group jupyter")
+        print("JupyterLab is not installed. Run: uv sync --inexact --group jupyter")
         return 1
     nb = export_ipynb(lesson, build_root() / "ipynb")
     extra = []

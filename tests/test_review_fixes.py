@@ -34,6 +34,42 @@ def test_site_rebuilds_its_own_folder(tmp_path: Path) -> None:
     assert not out.with_name("site.building").exists()
 
 
+def test_site_accepts_markerless_previous_build(tmp_path: Path) -> None:
+    """Builds from before the marker existed (or half-deleted ones) are recognised by their layout."""
+    out = tmp_path / "site"
+    site.build(out=out, export_lessons=False, log=lambda _m: None)
+    (out / site.MARKER).unlink()
+    site.build(out=out, export_lessons=False, log=lambda _m: None)
+    assert (out / site.MARKER).exists()
+
+
+def test_site_swap_keeps_old_site_when_rename_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    out = tmp_path / "site"
+    site.build(out=out, export_lessons=False, log=lambda _m: None)
+    real_rename = Path.rename
+
+    def flaky(self: Path, target: Path):  # simulate Windows: the old site is in use
+        if self == out.resolve():
+            raise PermissionError(13, "in use")
+        return real_rename(self, target)
+
+    monkeypatch.setattr(Path, "rename", flaky)
+    with pytest.raises(OSError, match="Close any program"):
+        site.build(out=out, export_lessons=False, log=lambda _m: None)
+    assert (out / site.MARKER).exists() and (out / "index.html").exists()  # old site intact
+
+
+def test_site_refuses_foreign_staging_folder(tmp_path: Path) -> None:
+    staging = tmp_path / "site.building"
+    staging.mkdir()
+    (staging / "keep.txt").write_text("not ours", encoding="utf-8")
+    with pytest.raises(ValueError):
+        site.build(out=tmp_path / "site", export_lessons=False, log=lambda _m: None)
+    assert (staging / "keep.txt").exists()
+
+
 def test_site_refuses_repo_root() -> None:
     from pyclass.paths import repo_root
 
@@ -100,6 +136,17 @@ def test_grader_collection_error_is_visible(mini_repo: Path, tmp_path: Path) -> 
     ws.joinpath("exercises.py").write_text("def broken(:\n", encoding="utf-8")
     report = grader.grade(lesson, "workspace")
     assert report.total >= len(lesson.exercises) and report.passed == 0
+
+
+# Review 2 L5 — a broken *test file* (collection error) is reported per exercise with the reason
+def test_collection_error_in_test_file_is_explained(mini_repo: Path) -> None:
+    lesson = catalog.load(mini_repo).get("101.01")
+    lesson.file("test_exercises.py").write_text(
+        "import does_not_exist_anywhere\n", encoding="utf-8"
+    )
+    report = grader.grade(lesson, "solution")
+    assert report.passed == 0 and report.total == len(lesson.exercises)
+    assert all("does_not_exist_anywhere" in t.message for t in report.tests)
 
 
 # MEDIUM — dataclasses in learner files need sys.modules registration

@@ -24,6 +24,19 @@ MUTANTS = [
         r'completed = orders\[orders\["status"\] == "completed"\]\[\["order_id", "store_id"\]\]',
         'completed = orders[["order_id", "store_id"]]',
     ),
+    ("103.03", "sample instead of population std", r"F\.stddev_pop\(", "F.stddev_samp("),
+    (
+        "102.09",
+        "MAE measured on the training set",
+        r"mae = float\(mean_absolute_error\(y_test, preds\)\)",
+        "mae = float(mean_absolute_error(y_train, model.predict(X_train)))",
+    ),
+    (
+        "102.11",
+        "returns the failed response instead of raising",
+        r"\n    last_resp\.raise_for_status\(\)",
+        "",
+    ),
     (
         "102.12",
         "first_completed awaits in order instead of racing",
@@ -70,6 +83,15 @@ def test_grader_catches_mutant(
     ws.mkdir()
     (ws / "exercises.py").write_text(mutated, encoding="utf-8")
     monkeypatch.setenv("PYCLASS_WORKSPACE", str(tmp_path))
+    from pyclass import doctor
+
+    if doctor.lesson_blockers(lesson):
+        pytest.skip(
+            f"{lesson_id} cannot run here (e.g. Spark on Windows); checked in the Linux CI job"
+        )
     report = grader.grade(lesson, "workspace")
     assert report.total > 0
-    assert not report.all_passed, f"{lesson_id} grader accepted a wrong answer: {what}"
+    failed = sum(t.status in {"failed", "error"} for t in report.tests)
+    assert failed > 0, (
+        f"{lesson_id} grader accepted a wrong answer: {what} ({report.skipped} skipped)"
+    )

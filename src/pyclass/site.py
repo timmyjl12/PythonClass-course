@@ -31,6 +31,48 @@ nav.pager{display:flex;justify-content:space-between;margin:16px 0}
 """
 
 
+GITHUB_ICON = (
+    "<svg width=16 height=16 viewBox='0 0 16 16' fill='currentColor' aria-hidden=true style='vertical-align:-3px'>"
+    "<path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53"
+    "-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52"
+    ".28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18"
+    " 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87"
+    " 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/>"
+    "</svg>"
+)
+
+
+def _repo_link(cat: Catalog) -> str:
+    if not cat.repo_url:
+        return ""
+    return (
+        f"<a class=gh href='{html.escape(cat.repo_url)}' title='Source code on GitHub' "
+        f"style='margin-left:auto'>{GITHUB_ICON} GitHub</a>"
+    )
+
+
+def _source_url(cat: Catalog, path: str = "") -> str:
+    """Folder link into the public repository, or '' when no repo is configured."""
+    if not cat.repo_url:
+        return ""
+    return f"{cat.repo_url}/tree/{cat.branch}/{path}".rstrip("/")
+
+
+def _get_the_code(cat: Catalog) -> str:
+    if not cat.repo_url:
+        return ""
+    repo = cat.repo_url
+    name = repo.rsplit("/", 1)[-1]
+    zip_url = f"{repo}/archive/refs/heads/{cat.branch}.zip"
+    return _md(
+        "## Get the code\n\n"
+        f"Everything on this site (lessons, exercises, the dataset and the course tools) is on GitHub: "
+        f"**[{repo.removeprefix('https://')}]({repo})**\n\n"
+        f"```\ngit clone {repo}.git\ncd {name}\nuv sync\nuv run course next\n```\n\n"
+        f"No git? **[Download the ZIP]({zip_url})**, unzip it, then run `uv sync` and `uv run course next` in that folder."
+    )
+
+
 def _page(title: str, body: str, depth: int, cat: Catalog) -> str:
     up = "../" * depth
     links = " ".join(f'<a href="{up}tracks/{t.id}.html">{t.id}</a>' for t in cat.tracks)
@@ -38,7 +80,8 @@ def _page(title: str, body: str, depth: int, cat: Catalog) -> str:
         f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
         f"<title>{html.escape(title)} · {html.escape(cat.title)}</title><link rel=stylesheet href='{up}style.css'></head><body>"
         f"<header><a class=brand href='{up}index.html'>{html.escape(cat.title)}</a>{links}"
-        f"<a href='{up}how-to.html'>How to use</a><a href='{up}cheatsheet.html'>Cheat sheet</a><a href='{up}data.html'>Data</a></header>"
+        f"<a href='{up}how-to.html'>How to use</a><a href='{up}cheatsheet.html'>Cheat sheet</a><a href='{up}data.html'>Data</a>"
+        f"{_repo_link(cat)}</header>"
         f"<main>{body}</main></body></html>"
     )
 
@@ -73,7 +116,10 @@ def _index(cat: Catalog) -> str:
         "```\nuv sync\nuv run course next\n```\n\nNew here? Read **[How to use this course](how-to.html)**."
     )
     return _page(
-        "Home", f"<h1>{html.escape(cat.title)}</h1>{intro}<div class=grid>{cards}</div>", 0, cat
+        "Home",
+        f"<h1>{html.escape(cat.title)}</h1>{intro}<div class=grid>{cards}</div>{_get_the_code(cat)}",
+        0,
+        cat,
     )
 
 
@@ -84,7 +130,7 @@ def _track(cat: Catalog, t: Track) -> str:
     return _page(
         t.title,
         f"<h1>{t.id} · {html.escape(t.title)}</h1><p>{html.escape(t.summary)}</p>"
-        f"<div class=grid>{cards}</div>",
+        f"{_source_note(cat, t.dir)}<div class=grid>{cards}</div>",
         1,
         cat,
     )
@@ -119,9 +165,16 @@ def _lesson(cat: Catalog, lesson: Lesson, exported: str | None) -> str:
         f"<nav class=pager>{prev_}{next_}</nav><h1>{lesson.id} · {html.escape(lesson.title)}</h1>"
         f"<p class=muted>About {lesson.minutes} minutes · track <a href='../tracks/{lesson.track}.html'>{lesson.track}</a></p>"
         f"<p>{html.escape(lesson.summary)}</p><h3>You will be able to</h3><ul>{objectives}</ul>"
-        f"<h3>Run it yourself</h3>{practice}{frame}<nav class=pager>{prev_}{next_}</nav>"
+        f"<h3>Run it yourself</h3>{practice}{_source_note(cat, lesson.dir)}{frame}<nav class=pager>{prev_}{next_}</nav>"
     )
     return _page(lesson.title, body, 1, cat)
+
+
+def _source_note(cat: Catalog, folder: Path) -> str:
+    url = _source_url(cat, folder.relative_to(repo_root()).as_posix())
+    if not url:
+        return ""
+    return f"<p class=muted>{GITHUB_ICON} <a href='{html.escape(url)}'>View this source on GitHub</a></p>"
 
 
 def _from_markdown(cat: Catalog, source: Path, title: str) -> str:
@@ -145,9 +198,9 @@ def build(
     # Build into a sibling staging folder, then swap. A failed build never destroys the previous site.
     out = final.with_name(final.name + ".building")
     if out.exists():
+        _check_target(out)  # a leftover staging folder must also be ours before it is removed
         shutil.rmtree(out)
     (out / "tracks").mkdir(parents=True)
-    (out / MARKER).write_text("built by `course build site`; safe to delete\n", encoding="utf-8")
     (out / "lessons").mkdir()
     (out / "style.css").write_text(CSS, encoding="utf-8")
     (out / "index.html").write_text(_index(cat), encoding="utf-8")
@@ -176,13 +229,37 @@ def build(
         (out / "lessons" / f"{lesson.id}.html").write_text(
             _lesson(cat, lesson, exported), encoding="utf-8"
         )
-    if final.exists():
-        shutil.rmtree(final)  # safe: _check_target proved it is one of our own builds
-    out.rename(final)
+    (out / MARKER).write_text("built by `course build site`; safe to delete\n", encoding="utf-8")
+    _swap(out, final)
     return final
 
 
+def _swap(new: Path, final: Path) -> None:
+    """Replace `final` with `new` using renames only. On Windows, an open file inside the old site (a terminal or
+    `python -m http.server`) blocks deleting it, so move it aside and clean up on a best-effort basis."""
+    old = final.with_name(final.name + ".old")
+    if old.exists():
+        shutil.rmtree(old, ignore_errors=True)
+    if final.exists():
+        try:
+            final.rename(old)
+        except OSError as exc:
+            raise OSError(
+                f"could not replace {final} ({exc.strerror}). Close any program using it and retry."
+            ) from exc
+    new.rename(final)
+    shutil.rmtree(old, ignore_errors=True)
+
+
 MARKER = ".pyclass-site"
+
+
+# The layout every build produces. A folder with this layout but no marker is an older or partly deleted build.
+_LAYOUT = ("index.html", "style.css", "lessons", "tracks")
+
+
+def _ours(path: Path) -> bool:
+    return (path / MARKER).exists() or all((path / name).exists() for name in _LAYOUT)
 
 
 def _check_target(path: Path) -> None:
@@ -190,9 +267,7 @@ def _check_target(path: Path) -> None:
     root = repo_root().resolve()
     if path in (root, *root.parents) or path == Path.home().resolve():
         raise ValueError(f"refusing to build the site into {path}")
-    if path.exists() and (
-        not path.is_dir() or (any(path.iterdir()) and not (path / MARKER).exists())
-    ):
+    if path.exists() and (not path.is_dir() or (any(path.iterdir()) and not _ours(path))):
         raise ValueError(
             f"{path} already exists and was not created by `course build site`. "
             "Choose an empty or new folder."

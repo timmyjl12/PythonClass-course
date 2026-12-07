@@ -58,6 +58,23 @@ def test_monthly_sales_duckdb(ex, tmp_path):
     assert math.isclose(got["net_sales"].sum(), expected_total, abs_tol=0.1)
 
 
+def test_monthly_sales_duckdb__one_row_per_month(ex, tmp_path):
+    orders = data.load("orders")
+    pq = tmp_path / "orders.parquet"
+    orders.to_parquet(pq, index=False)
+    got = ex.monthly_sales_duckdb(pq)
+    months = got["month"].astype(str)
+    assert months.str.fullmatch(r"\d{4}-\d{2}").all(), (
+        "month must be a 'YYYY-MM' string (strftime('%Y-%m'))"
+    )
+    assert months.is_unique, "one row per month: group by the month, not the day"
+    done = orders[orders["status"] == "completed"]
+    expected = done.groupby(done["order_date"].dt.strftime("%Y-%m"))["net_sales"].sum()
+    assert len(got) == len(expected)
+    got_by_month = dict(zip(months, got["net_sales"], strict=True))
+    assert all(math.isclose(got_by_month[m], v, abs_tol=0.02) for m, v in expected.items())
+
+
 def test_rank_products_sql(ex, sqlite_con):
     sql = ex.rank_products_sql()
     assert "OVER" in sql.upper() and "PARTITION BY" in sql.upper(), (

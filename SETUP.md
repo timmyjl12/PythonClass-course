@@ -41,10 +41,12 @@ uv run course start 000.01
 
 | For | Install | Notes |
 |---|---|---|
-| Track 103 (Spark) | `uv sync --group spark` | also needs Java 17 and Linux/macOS/WSL2. See below |
-| Lesson 104.10 (MLflow) | `uv sync --group ai` | |
-| Open lessons in Jupyter (`--jupyter`) | `uv sync --group jupyter` | marimo is the default editor and needs nothing extra |
+| Track 103 (Spark) | `uv sync --inexact --group spark` | also needs Java 17 and Linux/macOS/WSL2. See below |
+| Lesson 104.10 (MLflow) | `uv sync --inexact --group ai` | |
+| Open lessons in Jupyter (`--jupyter`) | `uv sync --inexact --group jupyter` | marimo is the default editor and needs nothing extra |
 | Everything | `uv sync --all-groups` | |
+
+`--inexact` adds a group without removing the others you already installed. A plain `uv sync` resets the environment to the default groups.
 | pip users | `pip install -r requirements.txt` | generated from the lock file. uv is still recommended |
 
 ### Spark on Windows
@@ -52,7 +54,7 @@ uv run course start 000.01
 Spark on native Windows can read data but cannot write files (it needs Hadoop's `winutils.exe`, which we don't ship). Choose one:
 
 1. **WSL2** (recommended): `wsl --install -d Ubuntu`, then inside Ubuntu: install uv, clone the course, and run
-   `uv sync --group spark` and `sudo apt install openjdk-17-jre-headless`.
+   `uv sync --inexact --group spark` and `sudo apt install openjdk-17-jre-headless`.
 2. **Docker Desktop**: `uv run course docker start 103.01`. The first run builds a Linux image with Java (a few minutes).
 3. **Databricks Free Edition**: import the lesson files into a free workspace. 103.01 shows how.
 

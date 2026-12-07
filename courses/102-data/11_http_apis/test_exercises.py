@@ -78,6 +78,31 @@ def test_get_with_retry__does_not_retry_404(ex):
         assert calls["n"] == 1, "do not retry non-429 4xx responses"
 
 
+def test_get_with_retry__gives_up_after_attempts(ex):
+    calls = {"n": 0}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        return httpx.Response(503, json={"error": "down"})
+
+    with _make_client(handler) as client:
+        with pytest.raises(httpx.HTTPStatusError):
+            ex.get_with_retry(client, "/down", attempts=3)
+        assert calls["n"] == 3, "try exactly `attempts` times, then raise"
+
+
+def test_get_with_retry__retries_429(ex):
+    calls = {"n": 0}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        return httpx.Response(429 if calls["n"] == 1 else 200, json={"ok": calls["n"] > 1})
+
+    with _make_client(handler) as client:
+        assert ex.get_with_retry(client, "/limited", attempts=3).status_code == 200
+        assert calls["n"] == 2, "429 Too Many Requests is worth retrying"
+
+
 def test_build_headers__with_and_without_token(ex):
     h1 = ex.build_headers("tok_123")
     assert h1["Accept"] == "application/json"

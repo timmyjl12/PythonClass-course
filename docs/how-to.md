@@ -10,8 +10,8 @@
 4. **Check:** `uv run course doctor`. Every core row should show ✔.
 
 Optional extras:
-- `uv sync --group spark` adds Spark for track 103. It also needs Java 17, or use `uv run course docker …`.
-- `uv sync --group ai` adds MLflow for lesson 104.10.
+- `uv sync --inexact --group spark` adds Spark for track 103. It also needs Java 17, or use `uv run course docker …`.
+- `uv sync --inexact --group ai` adds MLflow for lesson 104.10.
 
 ## The learning loop
 
@@ -49,7 +49,7 @@ committed, so `git pull` to get course updates is always safe.
 
 Spark can *read* data on Windows but cannot *write* files without extra Hadoop tools. Pick one:
 
-1. **WSL2 (recommended):** open Ubuntu, clone the course there, then `uv sync --group spark`.
+1. **WSL2 (recommended):** open Ubuntu, clone the course there, then `uv sync --inexact --group spark`.
 2. **Docker:** `uv run course docker start 103.01` runs the course in a ready-made Linux container with Java.
 3. **Databricks Free Edition:** import the lesson notebooks into a free workspace.
 

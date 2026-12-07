@@ -44,7 +44,12 @@ def _(mo):
 @app.cell
 def _(platform, sys):
     print("Python version:", sys.version.split()[0])
-    print("Executable:", sys.executable)
+    from pathlib import Path as _Path
+
+    # Show only the end of the path (e.g. …/.venv/Scripts/python.exe): enough to see it is a virtual environment,
+    # without printing your user name or folder layout.
+    _exe = _Path(sys.executable)
+    print("Executable:", "…/" + "/".join(_exe.parts[-3:]))
     print("Platform:", platform.system(), platform.release())
     return
 

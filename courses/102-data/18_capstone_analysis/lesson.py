@@ -253,6 +253,8 @@ def _(done, items, products, q4):
     if 2024 in cat_yoy.columns and 2025 in cat_yoy.columns:
         cat_yoy["delta"] = (cat_yoy[2025] - cat_yoy[2024]).round(2)
         cat_yoy = cat_yoy.sort_values("delta")
+    # Year columns are integers; give them text labels so every table viewer can display them.
+    cat_yoy.columns = [f"Q4 {c}" if isinstance(c, int) else c for c in cat_yoy.columns]
     cat_yoy
     return (ne_q4_months,)
 

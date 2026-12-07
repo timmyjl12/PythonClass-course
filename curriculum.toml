@@ -5,6 +5,9 @@
 [course]
 title = "Python, Start to Production"
 dataset = "Harbor Goods Co. (fictional retail)"
+# Public source code, linked from every page of the course website.
+repo_url = "https://github.com/timmyjl12/PythonClass-course"
+site_url = "https://timmyjl12.github.io/PythonClass-course/"
 
 [[tracks]]
 id = "000"
