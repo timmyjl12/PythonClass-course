@@ -13,6 +13,7 @@ from __future__ import annotations
 import os
 from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import marimo as mo
@@ -112,6 +113,57 @@ def skipped(reason: str) -> Any:
         ),
         kind="neutral",
     )
+
+
+def short_paths(text: str) -> str:
+    """Replace this computer's course and temp folders with short placeholders (`data/...`, `<tmp>/...`).
+
+    Query plans and tracebacks print absolute paths. Shortening them keeps output readable and avoids
+    publishing the build machine's folder layout on the course website.
+    """
+    import re
+    import tempfile
+
+    from .paths import data_root, repo_root
+
+    replacements = [
+        (data_root(), "data"),
+        (repo_root(), "."),
+        (Path(tempfile.gettempdir()), "<tmp>"),
+    ]
+    for base, label in replacements:
+        for form in {str(base.resolve()), base.resolve().as_posix()}:
+            text = re.sub(r"(?:file:)?" + re.escape(form), label, text)
+    return text
+
+
+def traceback_text() -> str:
+    """The current exception's traceback (like ``traceback.format_exc()``), made readable for a lesson.
+
+    marimo runs each cell from a temporary file such as ``/tmp/marimo_42/__marimo__cell_Hstk_.py``. This shows
+    it as ``lesson.py (cell Hstk)`` and shortens other local paths.
+    """
+    import re
+    import traceback
+
+    text = traceback.format_exc()
+    text = re.sub(r'"[^"]*__marimo__cell_(\w+?)_\.py"', r'"lesson.py (cell \1)"', text)
+    return short_paths(text)
+
+
+def explain(df: Any, mode: str | None = None) -> None:
+    """Print a Spark or Polars query plan with short paths (same information as ``df.explain()``)."""
+    import contextlib
+    import io
+
+    if hasattr(df, "sparkSession"):  # Spark prints the plan; capture it
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            df.explain(mode) if mode else df.explain()
+        plan = buf.getvalue()
+    else:  # Polars LazyFrame returns the plan as a string
+        plan = df.explain()
+    print(short_paths(plan))
 
 
 def is_ci() -> bool:

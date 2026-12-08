@@ -172,7 +172,9 @@ def _(mo):
 @app.cell
 def _(L, by_channel, mo, spark, why_unavailable):
     mo.stop(spark is None, L.skipped(why_unavailable() or "Spark unavailable"))
-    by_channel.explain()
+    L.explain(
+        by_channel
+    )  # same as by_channel.explain(), with this computer's folder paths shortened
     return
 
 

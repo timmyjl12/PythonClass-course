@@ -155,9 +155,9 @@ def _(mo):
 def _(L, df_summary, mo, spark, sql_summary, why_unavailable):
     mo.stop(spark is None, L.skipped(why_unavailable() or "Spark unavailable"))
     print("--- DataFrame API plan ---")
-    df_summary.explain()
+    L.explain(df_summary)  # = df_summary.explain(), with folder paths shortened
     print("--- Spark SQL plan ---")
-    sql_summary.explain()
+    L.explain(sql_summary)
     return
 
 

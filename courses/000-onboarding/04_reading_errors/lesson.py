@@ -56,7 +56,7 @@ def _(mo):
 
 
 @app.cell
-def _(traceback):
+def _(L):
     def _divide(a, b):
         return a / b
 
@@ -66,7 +66,9 @@ def _(traceback):
     try:
         _average_order(120.0, 0)
     except ZeroDivisionError:
-        print(traceback.format_exc())
+        print(
+            L.traceback_text()
+        )  # traceback.format_exc(), with marimo's temp file shown as lesson.py
     return
 
 
@@ -213,7 +215,7 @@ def _(mo):
 
 
 @app.cell
-def _(Path, error_picker, mo, sample_channels, sample_order, traceback):
+def _(L, Path, error_picker, mo, sample_channels, sample_order, traceback):
     import importlib as _importlib
 
     _demos = {
@@ -259,7 +261,7 @@ def _(Path, error_picker, mo, sample_channels, sample_order, traceback):
         _fn()
         _tb = ""
     except Exception:
-        _tb = traceback.format_exc()
+        _tb = L.traceback_text()
     mo.md(f"**What it means:** {_tip}\n\n```text\n{_tb.strip()}\n```")
     return
 

@@ -138,7 +138,7 @@ def _(mo):
 
 
 @app.cell
-def _(data, pl):
+def _(L, data, pl):
     med_path = data.path("orders", size="medium", fmt="parquet")
     lazy_q = (
         pl.scan_parquet(med_path)
@@ -148,7 +148,7 @@ def _(data, pl):
         .agg(pl.col("net_sales").sum().round(2).alias("net_sales"))
         .sort("month")
     )
-    print(lazy_q.explain())
+    L.explain(lazy_q)  # = print(lazy_q.explain()), with folder paths shortened
     return lazy_q, med_path
 
 

@@ -79,7 +79,7 @@ def _(mo):
 def _(L, mo, orders, spark, why_unavailable):
     mo.stop(spark is None, L.skipped(why_unavailable() or "Spark unavailable"))
     _agg = orders.filter("status = 'completed'").groupBy("channel").count()
-    _agg.explain("formatted")
+    L.explain(_agg, "formatted")  # = _agg.explain("formatted"), with folder paths shortened
     _agg.show()
     return
 

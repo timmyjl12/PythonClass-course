@@ -131,7 +131,7 @@ def _(F, L, completed, mo, spark, stores, why_unavailable):
     )
     _by_region.show()
     print("Physical plan (look for BroadcastHashJoin):")
-    _enriched.explain()
+    L.explain(_enriched)  # = _enriched.explain(), with folder paths shortened
     return
 
 

@@ -170,7 +170,7 @@ def _(mo):
 
 
 @app.cell
-def _(traceback):
+def _(L):
     def parse_qty(raw: str) -> int:
         return int(raw)
 
@@ -180,7 +180,9 @@ def _(traceback):
     try:
         line_total("three", 9.99)
     except ValueError:
-        print(traceback.format_exc())
+        print(
+            L.traceback_text()
+        )  # traceback.format_exc(), with marimo's temp file shown as lesson.py
     return
 
 

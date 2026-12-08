@@ -14,7 +14,14 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 STRICT = "--fail-on-warnings" in sys.argv
 site = Path(args[0] if args else "build/site/lessons/app")
 WARNING = re.compile(r"\b\w*Warning\b:|site-packages/")
-BUILD_PATH = re.compile(r"/home/runner/|/opt/venv/|/course/\.venv/")
+# Any absolute path to this machine's checkout, home, venv or temp folder (wherever the build runs).
+_here = [str(Path.cwd().resolve()).replace("\\", "/"), str(Path.home()).replace("\\", "/")]
+BUILD_PATH = re.compile(
+    "|".join(
+        [r"/home/runner/", r"/opt/venv/", r"/course/\.venv/", r"/tmp/pyclass-", r"/tmp/marimo_"]
+        + [re.escape(p) + "/" for p in _here if len(p) > 3]
+    )
+)
 bad = []
 STDERR = re.compile(r'"name": "stderr", "text": "((?:[^"\\]|\\.)*)"')
 PATHS = re.compile(r"(?:/home/[^/\s\"]+|/course/\.venv|/root/|[A-Z]:\\\\Users\\\\)")
